@@ -1,0 +1,1064 @@
+/* ===== PENGATURAN DASAR ===== */
+:root {
+    /* Variabel Warna Card (Masing-masing berbeda) */
+    --c-modul: #3b82f6;   /* Biru */
+    --c-materi: #10b981;  /* Hijau */
+    --c-media: #8b5cf6;   /* Ungu */
+    --c-lkpd: #f59e0b;    /* Orange */
+    --c-asesmen: #ef4444; /* Merah */
+    --c-game: #ec4899;    /* Pink */
+    --c-kalender: #14b8a6;/* Tosca */
+    --c-cpatp: #eab308;   /* Kuning */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* Konsep Shade: Biru sangat gelap bercampur hitam */
+    background-color: #050b14;
+    background-image: radial-gradient(circle at top, #111d35 0%, #050b14 80%);
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.bg-glow {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 20px;
+}
+
+/* ===== HEADER & LOGO ===== */
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.logo-wrapper {
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+    animation: pulseLogo 3s infinite alternate;
+}
+
+.title-section h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.title-section h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.title-section .author {
+    font-size: 1rem;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+/* ===== NAVIGASI KELAS ===== */
+.class-nav {
+    display: inline-flex;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50px;
+    padding: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+/* ===== GRID MENU ICON ===== */
+.menu-grid {
+    display: grid;
+    /* 4 Kolom untuk Desktop */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.menu-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 35px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy hover */
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.icon-box {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.menu-card h3 {
+    color: #f8fafc;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+/* Pewarnaan Dinamis untuk masing-masing Card */
+.menu-card.modul { --card-color: var(--c-modul); }
+.menu-card.materi { --card-color: var(--c-materi); }
+.menu-card.media { --card-color: var(--c-media); }
+.menu-card.lkpd { --card-color: var(--c-lkpd); }
+.menu-card.asesmen { --card-color: var(--c-asesmen); }
+.menu-card.game { --card-color: var(--c-game); }
+.menu-card.kalender { --card-color: var(--c-kalender); }
+.menu-card.cpatp { --card-color: var(--c-cpatp); }
+
+.menu-card .icon-box {
+    color: var(--card-color);
+    background: color-mix(in srgb, var(--card-color) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--card-color) 30%, transparent);
+}
+
+/* Hover Effects yang Keren */
+.menu-card:hover {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--card-color) 50%, transparent);
+    box-shadow: 0 15px 35px -10px color-mix(in srgb, var(--card-color) 40%, transparent);
+}
+
+.menu-card:hover .icon-box {
+    background: var(--card-color);
+    color: #ffffff;
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 20px var(--card-color);
+}
+
+/* ===== RESPONSIVE DESIGN (HP & TABLET) ===== */
+@media (max-width: 992px) {
+    .title-section h2 { font-size: 2.2rem; }
+}
+
+@media (max-width: 768px) {
+    /* 3 Kolom untuk HP sesuai permintaan */
+    .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    .menu-card {
+        padding: 20px 10px;
+    }
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    .menu-card h3 {
+        font-size: 0.85rem;
+    }
+    .class-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-item {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== ANIMASI TAMPILAN (KEYFRAMES) ===== */
+.fade-in {
+    animation: fadeInDown 1s ease forwards;
+}
+
+.stagger-animation .menu-card {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Delay animasi satu per satu untuk card */
+.menu-card:nth-child(1) { animation-delay: 0.1s; }
+.menu-card:nth-child(2) { animation-delay: 0.2s; }
+.menu-card:nth-child(3) { animation-delay: 0.3s; }
+.menu-card:nth-child(4) { animation-delay: 0.4s; }
+.menu-card:nth-child(5) { animation-delay: 0.5s; }
+.menu-card:nth-child(6) { animation-delay: 0.6s; }
+.menu-card:nth-child(7) { animation-delay: 0.7s; }
+.menu-card:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseLogo {
+    from { filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); transform: scale(1); }
+    to { filter: drop-shadow(0 0 25px rgba(255,255,255,0.3)); transform: scale(1.02); }
+}
+
+/* ========================================= */
+/* ===== CSS KHUSUS HALAMAN CP & ATP ===== */
+/* ========================================= */
+
+/* === KONTENER UTAMA === */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* === HERO CARD (Bagian Atas) === */
+.hero-card {
+    background-color: #111827; 
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.hero-icon {
+    width: 90px; /* Diperbesar dari 65px */
+    height: 90px; /* Diperbesar dari 65px */
+    background-color: #1f2937;
+    border-radius: 50%;
+    border: 1px solid #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+}
+
+.hero-icon img {
+   width: 100%; /* Membuat gambar melebar penuh 100% mengikuti lingkaran */
+    height: 100%; /* Membuat gambar meninggi penuh 100% mengikuti lingkaran */
+    object-fit: cover;
+}
+
+.hero-card h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.hero-card h2 {
+    font-size: 1rem;
+    color: #60a5fa;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.hero-card .author {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+/* === ACTION TOOLBAR (Deretan Tombol) === */
+.action-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: #d1d5db;
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.btn-back:hover {
+    background-color: #374151;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-tab {
+    text-decoration: none;
+    color: #ffffff;
+    background-color: transparent;
+    border: 1px solid #374151;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+/* Efek Nyala Biru Sesuai Desain */
+.btn-tab.active {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); 
+    color: #ffffff;
+}
+
+/* === CONTENT SECTION & TABLES (Bagian Tabel) === */
+.content-section {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.mt-4 {
+    margin-top: 40px;
+}
+
+.phase-header {
+    background-color: #3b82f6;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.phase-badge {
+    background-color: #ffffff;
+    color: #111827;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.phase-info h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+}
+
+.phase-info p {
+    color: #e0e7ff;
+    font-size: 0.9rem;
+}
+
+.table-sub-header {
+    background-color: #1f2937;
+    padding: 15px 25px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-bottom: 1px solid #374151;
+    color: #d1d5db;
+}
+
+.table-container {
+    padding: 0;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 18px 25px;
+    color: #60a5fa;
+    font-size: 0.95rem; /* Diperbesar dari 0.75rem */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #1f2937;
+}
+
+.data-table td {
+    padding: 25px;
+    border-bottom: 1px solid #1f2937;
+    color: #d1d5db;
+    font-size: 1.1rem; /* Diperbesar dari 0.9rem agar sangat jelas dibaca */
+    line-height: 1.8; /* Jarak antar baris sedikit dilegakan */
+    vertical-align: top;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.fw-bold {
+    font-weight: 600;
+    color: #ffffff !important;
+}
+
+/* === KONTENER FULL WIDTH KHUSUS CP & ATP === */
+.container-full {
+    width: 100%;
+    max-width: 100%; /* Menghilangkan batasan lebar */
+    margin: 40px auto;
+    padding: 0 40px; /* Memberi sedikit jarak di kiri & kanan agar tidak menabrak ujung layar */
+}
+
+/* ========================================= */
+/* ===== CSS KHUSUS KALENDER PENDIDIKAN ===== */
+/* ========================================= */
+
+.cal-header {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+.cal-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+.cal-header h2.text-blue {
+    font-size: 1.3rem;
+    color: #93c5fd;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.text-center { text-align: center; }
+
+/* Tombol Kembali (Pill Shape) */
+.action-center {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+.btn-back-pill {
+    text-decoration: none;
+    color: #d1d5db;
+    background-color: transparent;
+    border: 1px solid #374151;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+.btn-back-pill:hover {
+    background-color: #1f2937;
+}
+
+/* Toggle Semester */
+.semester-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.sem-tab {
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: #9ca3af;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.sem-tab.active {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+/* Legenda Warna */
+.legend-bar {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+.legend-bar span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #d1d5db;
+}
+.box {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Grid Kalender (Kesamping/Horizontal) */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.hidden { display: none !important; }
+
+/* Kartu Bulan */
+.month-card {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 25px;
+}
+.month-card h3 {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #1f2937;
+    padding-bottom: 10px;
+}
+
+/* Tabel Tanggal */
+.month-card table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 2px 6px;
+    text-align: center;
+}
+.month-card th {
+    color: #6b7280;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding-bottom: 10px;
+}
+.month-card td {
+    color: #d1d5db;
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: default;
+}
+
+/* Warna Event Kalender */
+.libur { background-color: #7f1d1d; color: #fecaca !important; }
+.mpls  { background-color: #654848; color: #fde68a !important; }
+.ujian { background-color: #1e3a8a; color: #bfdbfe !important; }
+.rapor { background-color: #064e3b; color: #a7f3d0 !important; }
+
+/* Daftar Event Bawah Bulan */
+.events-list {
+    margin-top: 20px;
+    border-top: 1px solid #1f2937;
+    padding-top: 15px;
+}
+.events-list p {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+}
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+/* Responsif Mobile */
+@media (max-width: 992px) {
+    .calendar-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .calendar-grid { grid-template-columns: 1fr; }
+    .semester-toggle { flex-direction: column; }
+}
+
+
+/* ========================================= */
+/* ===== CSS KHUSUS HALAMAN MODUL AJAR ===== */
+/* ========================================= */
+
+.modul-wrapper {
+    background-color: #111827; /* Kotak gelap pembungkus konten */
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 50px;
+}
+
+/* Navigasi Tab (Deretan Tombol Modul) */
+.modul-tab-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    background-color: #1f2937;
+    color: #9ca3af;
+    border: 1px solid #374151;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    background-color: #374151;
+    color: #ffffff;
+}
+
+.tab-btn.active {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.btn-print {
+    background-color: #059669; /* Hijau Cetak */
+    border-color: #059669;
+    color: #ffffff;
+    margin-left: auto; /* Mendorong tombol print ke ujung kanan */
+}
+
+.btn-print:hover {
+    background-color: #047857;
+}
+
+/* Menyembunyikan Modul yang tidak aktif */
+.modul-content {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.modul-content.active {
+    display: block;
+}
+
+/* Judul Bar Modul */
+.modul-title-box {
+    background-color: #1e3a8a; /* Biru Gelap Header */
+    border: 1px solid #1e40af;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.modul-title-box h2 {
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.modul-title-box p {
+    color: #93c5fd;
+    font-size: 0.95rem;
+}
+
+/* Timeline Layout */
+.timeline-container {
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    border-left: 2px solid #374151; /* Garis vertikal timeline */
+    padding-left: 45px;
+    padding-bottom: 40px;
+}
+
+.timeline-item:last-child {
+    border-left-color: transparent; /* Hilangkan garis di item terakhir */
+}
+
+.timeline-icon {
+    position: absolute;
+    left: -20px; /* Menarik ikon ke tengah garis */
+    top: 0;
+    width: 38px;
+    height: 38px;
+    background-color: #111827;
+    border: 2px solid #3b82f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #60a5fa;
+    font-size: 1.1rem;
+}
+
+.timeline-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #f8fafc;
+    background-color: #1f2937;
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    margin-top: -5px; /* Menyelaraskan teks dengan ikon */
+}
+
+/* Grid & Kotak Kartu Informasi */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.info-card {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.info-card.full-width {
+    grid-column: 1 / -1; /* Memaksa kartu memenuhi lebar */
+}
+
+.info-card h4 {
+    color: #60a5fa;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #1f2937;
+    padding-bottom: 10px;
+}
+
+.info-card p, .info-card li {
+    color: #d1d5db;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.info-card ul {
+    padding-left: 20px;
+}
+
+/* Tanda Tangan */
+.signature-box {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    border-top: 1px solid #1f2937;
+    padding-top: 25px;
+}
+
+.sig-left, .sig-right {
+    text-align: center;
+    width: 45%;
+}
+
+/* Responsif Mobile (Jika Layar Mengecil) */
+@media (max-width: 768px) {
+    .btn-print { margin-left: 0; width: 100%; justify-content: center; }
+    .modul-wrapper { padding: 20px; }
+    .signature-box { flex-direction: column; gap: 30px; }
+    .sig-left, .sig-right { width: 100%; }
+}
+
+/* ========================================= */
+/* ===== CSS KHUSUS HALAMAN MATERI AJAR ===== */
+/* ========================================= */
+
+/* Menyembunyikan Materi yang tidak aktif */
+.materi-content {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.materi-content.active {
+    display: block;
+}
+
+/* Banner Judul Materi (Warna Biru Solid) */
+.materi-banner {
+    background-color: #3b82f6;
+    padding: 18px 20px;
+    text-align: center;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.materi-banner h2 {
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Subtitle di bawah Banner */
+.materi-subtitle {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.95rem;
+    margin-bottom: 50px;
+}
+
+/* Jarak antar bagian (Section) */
+.materi-section {
+    margin-bottom: 40px;
+    padding-top: 10px;
+}
+
+/* Header Bagian (Warna Kuning + Garis Kiri) */
+.section-title {
+    color: #eab308; /* Kuning terang */
+    font-size: 1.15rem;
+    font-weight: 600;
+    border-left: 4px solid #eab308;
+    padding-left: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Teks Paragraf Biasa */
+.materi-section p {
+    color: #d1d5db;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.materi-section ul {
+    color: #d1d5db;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.materi-section li {
+    margin-bottom: 8px;
+}
+
+/* Kotak Sorotan (Highlight Box Biru) */
+.highlight-box-blue {
+    background-color: #1f2937;
+    border-left: 4px solid #3b82f6;
+    padding: 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+}
+
+.highlight-box-blue ul {
+    margin: 0;
+    padding-left: 15px;
+}
+
+.highlight-box-blue p {
+    margin: 0;
+}
+
+/* ========================================= */
+/* ===== CSS KHUSUS MEDIA PEMBELAJARAN ===== */
+/* ========================================= */
+
+.media-wrapper {
+    background-color: #111827; 
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.media-header {
+    background-color: #1e293b;
+    border-bottom: 1px solid #334155;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+}
+
+/* Garis aksen biru di atas judul */
+.media-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 4px;
+    background-color: #3b82f6;
+    border-radius: 0 0 10px 10px;
+}
+
+.media-header h2 {
+    color: #60a5fa;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.media-header p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.media-content {
+    padding: 40px 50px;
+}
+
+.media-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-badge {
+    width: 6px;
+    height: 24px;
+    background-color: #3b82f6;
+    border-radius: 10px;
+}
+
+.media-section h3 {
+    color: #f8fafc;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Penampung Gambar Infografis */
+.image-container {
+    background-color: #0f172a;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 15px;
+    width: 100%;
+    /* Tinggi bisa disesuaikan */
+    min-height: 400px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+/* Penampung Video YouTube */
+.video-container {
+    background-color: #0f172a;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 15px;
+    width: 100%;
+    position: relative;
+    padding-bottom: 56.25%; /* Rasio 16:9 untuk YouTube */
+    height: 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: calc(100% - 30px);
+    height: calc(100% - 30px);
+    border-radius: 8px;
+}
+
+/* Responsif Layar Kecil */
+@media (max-width: 768px) {
+    .media-content { padding: 25px 20px; }
+    .image-container { min-height: 200px; }
+}

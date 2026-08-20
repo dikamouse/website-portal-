@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen DKV - SMK PGRI 2 Kota Jambi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        
+        /* Custom Scrollbar for horizontal tabs */
+        .custom-scrollbar::-webkit-scrollbar { height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        .glass-panel { background-color: #1e293b; border: 1px solid #334155; }
+        .input-dark { background-color: #0f172a; border: 1px solid #334155; color: #f8fafc; transition: all 0.3s; }
+        .input-dark:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); }
+        
+        /* Custom Radio Button Styling */
+        .pg-option { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background 0.2s; }
+        .pg-option:hover { background-color: rgba(51, 65, 85, 0.5); }
+        .pg-option input[type="radio"] { margin-top: 5px; accent-color: #3b82f6; width: 16px; height: 16px; flex-shrink: 0; }
+        
+        /* Validasi Hasil Styling */
+        .pg-option.correct { background-color: rgba(34, 197, 94, 0.15); border-color: #22c55e; }
+        .pg-option.wrong { background-color: rgba(239, 68, 68, 0.15); border-color: #ef4444; }
+        .pg-option.disabled { pointer-events: none; }
+
+        /* Nav Tabs */
+        .tab-btn { padding: 10px 20px; font-size: 0.875rem; font-weight: 500; color: #94a3b8; border-bottom: 2px solid transparent; transition: all 0.3s; white-space: nowrap; flex-shrink: 0; }
+        .tab-btn:hover { color: #e2e8f0; border-bottom-color: #475569; background-color: rgba(30, 41, 59, 0.5); border-radius: 6px 6px 0 0; }
+        .tab-btn.active { color: #60a5fa; border-bottom-color: #3b82f6; background-color: rgba(59, 130, 246, 0.1); border-radius: 6px 6px 0 0; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center pb-12">
+
+    <!-- Header -->
+    <header class="w-full max-w-5xl mx-auto pt-10 pb-6 px-4 text-center">
+        <div class="w-16 h-16 mx-auto bg-slate-800 rounded-lg flex items-center justify-center mb-4 border border-slate-600 shadow-lg">
+            <img src="img/logosmk.png" alt="Logo" class="w-12 h-12 object-contain" onerror="this.style.display='none'">
+            <span class="text-cyan-400 font-bold text-xs" style="display: none;">SMK</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mb-2 tracking-wide">Portal Pembelajaran Desain Komunikasi Visual</h1>
+        <h2 class="text-blue-400 font-medium text-lg mb-1">SMK PGRI 2 Kota Jambi</h2>
+        <p class="text-xs text-slate-400 italic">Pengembang: Agus Susanto, S.Kom.</p>
+    </header>
+
+    <div class="w-full max-w-5xl mx-auto px-4">
+        
+        <!-- Navigation Tabs -->
+        <div class="border-b border-slate-700 mb-6 flex items-center gap-1 overflow-x-auto custom-scrollbar relative pb-1">
+            <a href="index.html" class="tab-btn flex items-center gap-2"><i class="fa-solid fa-home"></i> Home</a>
+            <button class="tab-btn active" onclick="loadAsesmen(1, this)"><i class="fa-solid fa-file-signature"></i> Asesmen 1</button>
+            <button class="tab-btn" onclick="loadAsesmen(2, this)"><i class="fa-solid fa-file-signature"></i> Asesmen 2</button>
+            <button class="tab-btn" onclick="loadAsesmen(3, this)"><i class="fa-solid fa-file-signature"></i> Asesmen 3</button>
+            <button class="tab-btn" onclick="loadAsesmen(4, this)"><i class="fa-solid fa-file-signature"></i> Asesmen 4</button>
+            <button class="tab-btn" onclick="loadAsesmen(5, this)"><i class="fa-solid fa-file-signature"></i> Asesmen 5</button>
+            <button class="tab-btn" onclick="loadAsesmen(6, this)"><i class="fa-solid fa-file-signature"></i> Asesmen 6</button>
+            <button class="tab-btn" onclick="loadAsesmen(7, this)"><i class="fa-solid fa-file-signature"></i> Asesmen 7</button>
+            <button class="tab-btn" onclick="loadAsesmen(8, this)"><i class="fa-solid fa-file-signature"></i> Asesmen 8</button>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-6 px-2 gap-4">
+            <div class="flex items-center gap-2 text-slate-300 text-sm font-medium w-full sm:w-auto bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-700">
+                <i class="fa-regular fa-clock text-blue-400"></i> Alokasi Waktu: 45 Menit
+            </div>
+            <button onclick="window.print()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors shadow-lg">
+                <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+            </button>
+        </div>
+
+        <!-- Main Form Container -->
+        <div class="glass-panel rounded-xl p-6 md:p-10 shadow-2xl relative">
+            
+            <!-- Asesmen Header -->
+            <div class="text-center mb-10">
+                <h2 id="asesmen-title" class="text-xl md:text-2xl font-bold text-blue-300 mb-2 uppercase tracking-wide">
+                    ASESMEN 1: PRINSIP DASAR MERANCANG VISUAL
+                </h2>
+                <p id="asesmen-subtitle" class="text-sm text-slate-400">
+                    Evaluasi Pemahaman Materi Ajar 1 — Elemen DKV (Kelas XI SMK)
+                </p>
+            </div>
+
+            <!-- Identitas Siswa -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 p-6 bg-slate-800/50 border border-slate-700 rounded-xl shadow-inner">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Nama Lengkap Siswa:</label>
+                    <input type="text" class="input-dark w-full px-4 py-2.5 rounded-lg text-sm" placeholder="Masukkan nama lengkap...">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Kelas / Jurusan:</label>
+                    <select class="input-dark w-full px-4 py-2.5 rounded-lg text-sm appearance-none cursor-pointer">
+                        <option value="" disabled selected>Pilih kelas...</option>
+                        <option value="XI DKV 1">XI DKV 1</option>
+                        <option value="XI DKV 2">XI DKV 2</option>
+                        <option value="XII DKV 1">XII DKV 1</option>
+                        <option value="XII DKV 2">XII DKV 2</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">NIS / NISN:</label>
+                    <input type="text" class="input-dark w-full px-4 py-2.5 rounded-lg text-sm" placeholder="Nomor Induk Siswa...">
+                </div>
+            </div>
+
+            <!-- Pembatas -->
+            <div class="w-full border-t border-dashed border-slate-600 mb-10 relative">
+                <div class="absolute left-1/2 -translate-x-1/2 -top-3 bg-slate-800 text-slate-400 text-xs px-3 py-1 rounded-full border border-slate-600">
+                    LEMBAR SOAL
+                </div>
+            </div>
+
+            <!-- Kontainer Soal -->
+            <div id="soal-container">
+                <!-- A. Pilihan Ganda -->
+                <div class="mb-12">
+                    <h3 class="text-lg font-bold text-white mb-6 border-l-4 border-blue-500 pl-3">A. Pilihan Ganda</h3>
+                    <div id="pg-list" class="space-y-6">
+                        <!-- Disisipkan via JS -->
+                    </div>
+                </div>
+
+                <!-- B. Soal Esai -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6 border-l-4 border-amber-500 pl-3">B. Soal Esai</h3>
+                    <div id="esai-list" class="space-y-6">
+                        <!-- Disisipkan via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Hasil Validasi -->
+            <div id="hasil-validasi" class="hidden mt-10 p-6 bg-slate-800/80 border border-slate-600 rounded-xl text-center shadow-lg">
+                <i class="fa-solid fa-clipboard-check text-4xl text-emerald-400 mb-3"></i>
+                <p class="text-xl font-bold text-white mb-1">Skor Pilihan Ganda: <span id="skor-pg" class="text-blue-400 text-3xl mx-2">0</span> / 100</p>
+                <p class="text-sm text-slate-400">Jawaban benar ditandai hijau, jawaban salah ditandai merah pada lembar soal di atas.</p>
+            </div>
+
+            <!-- Tombol Aksi Bawah -->
+            <div class="mt-10 pt-6 border-t border-slate-700 flex flex-col sm:flex-row justify-end items-center gap-4">
+                <button type="button" onclick="cekPilihanGanda()" class="w-full sm:w-auto px-6 py-3 bg-slate-800 border border-slate-500 text-slate-300 font-medium rounded-lg hover:bg-slate-700 hover:text-white transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-list-check text-blue-400"></i> Cek Hasil Pilihan Ganda
+                </button>
+                <button type="button" onclick="kirimJawaban()" class="w-full sm:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-lg shadow-[0_0_15px_rgba(37,99,235,0.4)] transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Kirim Jawaban Akhir
+                </button>
+            </div>
+
+        </div> <!-- End Form Card -->
+
+        <div class="text-center mt-8">
+            <a href="index.html" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white bg-slate-800/50 px-6 py-2.5 rounded-lg border border-slate-700 transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </a>
+        </div>
+        
+        <footer class="text-center mt-12 mb-6">
+            <div class="flex justify-center gap-6 text-sm text-slate-500 mb-4">
+                <a href="#" class="hover:text-slate-300">Tentang</a>
+                <a href="#" class="hover:text-slate-300">Panduan</a>
+                <a href="#" class="hover:text-slate-300">Bantuan</a>
+                <a href="#" class="hover:text-slate-300">Kontak</a>
+            </div>
+            <p class="text-[11px] text-slate-600">© 2026 SMK PGRI 2 Kota Jambi - Desain Komunikasi Visual</p>
+        </footer>
+    </div>
+
+    <!-- SCRIPT DATA DAN LOGIKA -->
+    <script>
+        // Database Soal Asesmen 1 sampai 8
+        const asesmenData = {
+            1: {
+                title: "PRINSIP DASAR MERANCANG VISUAL",
+                level: "Kelas XI SMK (Fase F)",
+                pg: [
+                    { q: "Susunan tata letak poster harus terlihat saling mendukung dan utuh. Prinsip apakah ini?", opts: ["Balance", "Unity", "Rhythm", "Proportion", "Space"], ans: 1 },
+                    { q: "Pembagian bobot elemen visual secara simetris maupun asimetris disebut prinsip...", opts: ["Balance", "Emphasis", "Clarity", "Simplicity", "Unity"], ans: 0 },
+                    { q: "Pada aplikasi, tombol 'Pesan' dibuat lebih besar dan mencolok. Ini adalah penerapan...", opts: ["Rhythm", "Space", "Balance", "Emphasis", "Unity"], ans: 3 },
+                    { q: "Area kosong yang sengaja disisakan agar mata audiens tidak kelelahan saat melihat desain disebut...", opts: ["Simplicity", "Proportion", "Space", "Balance", "Clarity"], ans: 2 },
+                    { q: "Desainer membuang ornamen bunga yang tidak relevan agar pesan lebih cepat ditangkap. Prinsip apakah ini?", opts: ["Simplicity", "Emphasis", "Rhythm", "Balance", "Unity"], ans: 0 },
+                    { q: "Penataan perbandingan ukuran (skala) antara judul utama, sub-judul, dan logo disebut...", opts: ["Space", "Unity", "Clarity", "Proportion", "Rhythm"], ans: 3 },
+                    { q: "Pengulangan elemen desain, seperti pola warna, yang menciptakan alur baca dikenal dengan istilah...", opts: ["Rhythm", "Balance", "Space", "Emphasis", "Simplicity"], ans: 0 },
+                    { q: "Memastikan jenis huruf dapat dibaca dengan mudah adalah tujuan dari prinsip...", opts: ["Simplicity", "Clarity", "Proportion", "Unity", "Rhythm"], ans: 1 },
+                    { q: "Meletakkan satu foto besar di kiri, dan mengimbanginya dengan teks kecil di kanan adalah contoh dari...", opts: ["Simetris", "Radial", "Sentral", "Bebas", "Asimetris"], ans: 4 },
+                    { q: "Memberikan margin yang cukup agar teks tidak menempel tepat di tepi bingkai adalah penerapan prinsip...", opts: ["Unity", "Emphasis", "Space", "Rhythm", "Clarity"], ans: 2 }
+                ],
+                esai: [
+                    { type: "Analisis", q: "Mengapa penggunaan terlalu banyak jenis huruf (font) dalam satu poster desain melanggar prinsip Simplicity dan Clarity? Jelaskan dampaknya bagi audiens!" },
+                    { type: "Studi Kasus", q: "Anda membuat spanduk PPDB SMK PGRI 2 Kota Jambi, tetapi kepala sekolah mengeluh logonya kurang terlihat. Prinsip apa yang harus Anda terapkan pada logo tersebut dan bagaimana cara teknisnya?" },
+                    { type: "Penerapan", q: "Jelaskan perbedaan fungsi antara Keseimbangan Simetris dan Keseimbangan Asimetris dalam komunikasi visual!" },
+                    { type: "Evaluasi", q: "Mengapa membiarkan 'Ruang Kosong' (White Space) di dalam desain bukanlah sebuah pemborosan kanvas?" },
+                    { type: "Praktik", q: "Berikan satu contoh nyata bagaimana Anda menerapkan prinsip Unity (Kesatuan) pada pemilihan warna antarmuka aplikasi pemesanan makanan!" }
+                ]
+            },
+            2: {
+                title: "KOMUNIKATOR, KOMUNIKAN & MEDIA KOMUNIKASI",
+                level: "Kelas XI SMK (Fase F)",
+                pg: [
+                    { q: "Pihak yang bertindak sebagai pengirim pesan dalam sistem komunikasi visual disebut...", opts: ["Komunikator", "Komunikan", "Media", "Audiens", "Desainer"], ans: 0 },
+                    { q: "Target audiens atau penerima pesan visual yang karakteristiknya harus dianalisis disebut...", opts: ["Komunikator", "Komunikan", "Produser", "Klien", "Investor"], ans: 1 },
+                    { q: "Jika komunikan adalah anak TK, gaya visual yang paling tepat adalah...", opts: ["Foto Hitam Putih", "Tata letak minimalis", "Warna cerah & kartun", "Tipografi elegan", "Warna gelap"], ans: 2 },
+                    { q: "Kesalahan dalam menganalisis komunikan akan berakibat pada...", opts: ["Rusaknya perangkat", "Ukuran file membesar", "Pesan tidak efektif", "Desain membaik", "Proses lebih cepat"], ans: 2 },
+                    { q: "Sarana fisik maupun digital yang digunakan untuk menyalurkan karya visual disebut...", opts: ["Media Komunikasi", "Ruang Lingkup", "Tata Letak", "Estetika", "Elemen Dasar"], ans: 0 },
+                    { q: "Media komunikasi yang paling efektif untuk mempromosikan acara ke remaja adalah...", opts: ["Koran Harian", "Majalah Bisnis", "Brosur", "Instagram / TikTok", "Spanduk"], ans: 3 },
+                    { q: "Dalam pembuatan video profil sekolah, pihak sekolah bertindak sebagai...", opts: ["Komunikan", "Komunikator", "Eksekutor", "Media", "Distributor"], ans: 1 },
+                    { q: "Mengapa desainer harus melakukan riset audiens sebelum membuat karya?", opts: ["Agar bayaran mahal", "Menang lomba", "Agar visual tepat sasaran", "File jadi kecil", "Gambar tajam"], ans: 2 },
+                    { q: "Gaya copywriting yang cocok untuk desain yang menargetkan audiens profesional adalah...", opts: ["Bahasa gaul", "Kalimat tanpa henti", "Formal dan informatif", "Candaan meme", "Puisi"], ans: 2 },
+                    { q: "Memasang iklan mainan anak di majalah saham merupakan contoh kesalahan pemilihan...", opts: ["Komunikator", "Resolusi", "Tipografi", "Media Komunikasi", "Keseimbangan"], ans: 3 }
+                ],
+                esai: [
+                    { type: "Analisis", q: "Mengapa desain yang sangat indah dan estetis tetap bisa dianggap 'gagal' di dunia industri DKV?" },
+                    { type: "Studi Kasus", q: "Sebuah produk kopi lokal ingin merombak (rebranding) citranya agar disukai remaja usia 17-21 tahun. Elemen visual (warna dan huruf) seperti apa yang harus diubah?" },
+                    { type: "Penerapan", q: "Jelaskan perbedaan strategi media komunikasi antara mempromosikan pameran seni kepada siswa sekolah dasar versus mempromosikannya kepada kolektor lukisan!" },
+                    { type: "Evaluasi", q: "Apa risiko terburuk jika seorang desainer tidak pernah mau memahami karakteristik komunikan dan hanya mendesain sesuai selera pribadinya?" },
+                    { type: "Praktik", q: "Rancanglah secara lisan! Jika komunikatornya adalah OSIS dan komunikannya adalah seluruh siswa, sebutkan media komunikasi apa yang paling murah dan efektif di lingkungan sekolah?" }
+                ]
+            },
+            3: {
+                title: "PERSIAPAN KERJA & PROSEDUR OPERASIONAL STANDAR (POS)",
+                level: "Kelas XI SMK (Fase F)",
+                pg: [
+                    { q: "Apa fungsi utama penerapan Prosedur Operasional Standar (POS) dalam manajemen fail?", opts: ["Desain lebih indah", "Komputer awet", "Proyek rapi & mudah dilanjutkan", "Warna lebih cerah", "Klien cepat bayar"], ans: 2 },
+                    { q: "Format penamaan berkas (file) mana yang paling sesuai standar industri?", opts: ["revisi_final_1.jpg", "untitled-1.psd", "Poster_Acara_V1.jpg", "desainku.png", "logo_ok.ai"], ans: 2 },
+                    { q: "Pengelompokan layer (lapisan) sangat berguna untuk...", opts: ["Menghapus desain", "Merapikan ruang kerja", "Menaikkan resolusi", "Mengubah ukuran", "Membuat animasi"], ans: 1 },
+                    { q: "K3LH merupakan singkatan dari...", opts: ["Kerapian, Keindahan...", "Kesehatan, Keselamatan Kerja, dan Lingkungan Hidup", "Keamanan, Keselamatan...", "Kesehatan, Kebersihan...", "Kinerja, Keselamatan..."], ans: 1 },
+                    { q: "Postur duduk yang sesuai standar K3LH saat mendesain adalah...", opts: ["Membungkuk", "Kaki di atas kursi", "Bersandar santai", "Tegak membentuk sudut 90 derajat", "Menempel monitor"], ans: 3 },
+                    { q: "'Aturan 20-20-20' dalam K3LH sangat dianjurkan untuk mencegah keluhan pada...", opts: ["Pergelangan tangan", "Sakit leher", "Nyeri punggung", "Kelelahan pada mata", "Kram kaki"], ans: 3 },
+                    { q: "Saat mendesain untuk kebutuhan percetakan fisik, format warna yang wajib digunakan adalah...", opts: ["CMYK", "RGB", "Grayscale", "Hexadecimal", "Bitmap"], ans: 0 },
+                    { q: "Menyimpan berkas secara acak di layar Desktop akan berdampak pada...", opts: ["Internet menurun", "Desain terhapus", "Kesulitan menemukan fail terbaru", "Warna pudar", "Komputer panas"], ans: 2 },
+                    { q: "Salah satu bentuk persiapan kerja pra-desain adalah...", opts: ["Mewarnai gambar", "Mengekspor PDF", "Mematikan komputer", "Menyiapkan papan referensi (moodboard)", "Mencetak karya"], ans: 3 },
+                    { q: "Bagaimana etika kerja yang baik setelah selesai praktik di laboratorium DKV?", opts: ["Biarkan komputer nyala", "Simpan fail ke folder kelas & rapikan alat", "Langsung pulang", "Hapus data teman", "Cabut kabel paksa"], ans: 1 }
+                ],
+                esai: [
+                    { type: "Analisis", q: "Mengapa format warna RGB dilarang keras untuk digunakan pada dokumen proyek yang akan masuk ke mesin cetak (offset/digital printing)?" },
+                    { type: "Studi Kasus", q: "Proyek desain majalah Anda harus dilanjutkan oleh teman yang sedang shift siang. Langkah POS apa pada perangkat lunak yang harus Anda lakukan sebelum menutup program?" },
+                    { type: "Penerapan", q: "Jelaskan apa yang dimaksud dengan aturan istirahat mata '20-20-20' dan mengapa desainer sangat membutuhkannya!" },
+                    { type: "Evaluasi", q: "Mengapa penamaan fail seperti 'Desain_Fix_Banget_Revisi.jpg' dianggap sangat amatir di dunia industri? Berikan contoh perbaikannya!" },
+                    { type: "Praktik", q: "Sebutkan 3 standar K3LH (Kesehatan & Keselamatan Kerja) dari segi postur fisik yang wajib Anda terapkan saat duduk seharian di depan monitor!" }
+                ]
+            },
+            4: {
+                title: "OPERASIONAL PERANGKAT LUNAK DKV",
+                level: "Kelas XI SMK (Fase F)",
+                pg: [
+                    { q: "Perangkat lunak yang bekerja berbasis matematis sehingga gambar tidak pecah saat diperbesar adalah...", opts: ["Image Editing", "Video Editing", "Vektor", "Desktop Publishing", "3D Software"], ans: 2 },
+                    { q: "Untuk merancang logo perusahaan yang akan dicetak di baliho raksasa, software yang wajib dipakai adalah...", opts: ["Pengolah Vektor", "Pengolah Bitmap", "Pengolah Video", "Pengolah Suara", "Pengolah 3D"], ans: 0 },
+                    { q: "Saat mengedit wajah model agar mulus (manipulasi foto), perangkat lunak yang cocok adalah...", opts: ["Desain Vektor", "Prototipe UI", "Digital Imaging", "Desktop Publishing", "Motion Graphic"], ans: 2 },
+                    { q: "Karakteristik utama dari perangkat lunak UI-UX Design (seperti Figma) adalah...", opts: ["Manipulasi warna", "Khusus efek suara", "Cetak majalah", "Membuat prototipe antarmuka interaktif", "Menyunting video"], ans: 3 },
+                    { q: "Gambar terlihat pecah (kotak-kotak) saat diperbesar terjadi karena desainer menggunakan tipe grafis...", opts: ["Bitmap (resolusi rendah)", "Vektor", "PDF cetak", "Audio MP3", "Vektor murni"], ans: 0 },
+                    { q: "Perangkat lunak kategori Desktop Publishing ideal digunakan untuk merancang...", opts: ["Animasi berjalan", "Pemotretan produk", "UI Mobile", "Tata letak logo", "Tata letak halaman majalah/buku"], ans: 4 },
+                    { q: "Untuk membuat video promosi dengan efek tulisan bergerak, software yang digunakan adalah kategori...", opts: ["Vektor", "Print Design", "Motion Graphic", "Web Design", "Image Editing"], ans: 2 },
+                    { q: "Fitur 'Varian Komponen' pada software UI/UX berguna untuk...", opts: ["Mempercepat printer", "Membuat variasi tombol dengan cepat", "Mengubah background otomatis", "Menjernihkan suara", "Membuat 3D"], ans: 1 },
+                    { q: "Jika Anda merancang UI aplikasi menggunakan aplikasi cetak (vektor/bitmap biasa), kerugian utamanya adalah...", opts: ["Resolusi terlalu tinggi", "Aplikasi langsung jadi", "Desain hanya jadi gambar mati", "Teks tidak bisa diubah", "Foto tidak bisa masuk"], ans: 2 },
+                    { q: "Format ekspor gambar yang mendukung latar belakang tembus pandang (transparan) adalah...", opts: ["JPG", "MP4", "PDF", "PNG / SVG", "DOCX"], ans: 3 }
+                ],
+                esai: [
+                    { type: "Analisis", q: "Jelaskan perbedaan paling mendasar antara gambar berbasis grafis Vektor dan grafis Bitmap!" },
+                    { type: "Studi Kasus", q: "Klien meminta Anda merancang antarmuka aplikasi. Jika Anda memaksa membuatnya menggunakan aplikasi edit foto (seperti Photoshop) dan bukan aplikasi UI (seperti Figma), apa kendala yang dihadapi Programmer?" },
+                    { type: "Penerapan", q: "Sebutkan 2 jenis output (keluaran karya) yang mewajibkan seorang desainer untuk bekerja menggunakan perangkat lunak Desktop Publishing!" },
+                    { type: "Evaluasi", q: "Mengapa seorang desainer komunikasi visual dituntut untuk tidak hanya menguasai satu perangkat lunak saja sepanjang kariernya?" },
+                    { type: "Praktik", q: "Anda selesai membuat logo vektor, klien meminta dikirimkan fail yang belakangnya transparan untuk ditempel di website. Format fail apa yang harus Anda pilih saat mengekspor gambar tersebut?" }
+                ]
+            },
+            5: {
+                title: "MEMAHAMI & MENGEKSEKUSI DESIGN BRIEF",
+                level: "Kelas XI SMK (Fase F)",
+                pg: [
+                    { q: "Dokumen panduan tertulis yang menyatukan visi klien dan keahlian teknis desainer disebut...", opts: ["Nota Pembelian", "Storyboard", "Design Brief", "Wireframe", "Purwarupa"], ans: 2 },
+                    { q: "Tujuan utama dari adanya Design Brief sebelum sebuah proyek desain dikerjakan adalah...", opts: ["Mengurangi anggaran", "Menambah portofolio", "Menghindari miskomunikasi dan revisi ekstrem", "Desainer bekerja bebas", "Mempersulit klien"], ans: 2 },
+                    { q: "Informasi penting di dalam brief yang memuat 'Tujuan yang ingin dicapai klien dari proyek tersebut' disebut...", opts: ["Latar Belakang", "Obyektif / Objective", "Deadline", "Media Komunikasi", "Penentuan Font"], ans: 1 },
+                    { q: "Dalam sebuah brief, tertulis 'Proyek ini wajib diserahkan pada tanggal 20 Oktober.' Informasi ini termasuk elemen...", opts: ["Anggaran Dana", "Khalayak Sasaran", "Strategi Kreatif", "Strategi Media", "Tenggat Waktu (Deadline)"], ans: 4 },
+                    { q: "Jika Anda menerima pesan brief singkat yang bahasanya ambigu (seperti: 'buatkan desain yang bagus'), tindakan profesional desainer adalah...", opts: ["Langsung mendesain", "Menolak proyek kasar", "Mengajukan pertanyaan klarifikasi detail", "Meminta teman buatkan", "Membuat ulang logo lama"], ans: 2 },
+                    { q: "Brief menyatakan: 'Sasarannya adalah lansia, teks harus mudah terbaca.' Elemen apa yang paling disorot dari instruksi ini?", opts: ["Khalayak Sasaran (Audiens)", "Pemilihan Media", "Ruang Lingkup Kerja", "Latar Belakang", "Gaya Fotografi"], ans: 0 },
+                    { q: "Saat klien menulis, 'Kampanye ini akan ditayangkan penuh di layar videotron Simpang Jelutung,' klien sedang memberikan informasi...", opts: ["Tenggat Waktu", "Latar Belakang", "Obyektif", "Media yang Digunakan", "Pihak yang Terlibat"], ans: 3 },
+                    { q: "Bekerja merancang karya komersial klien tanpa adanya kesepakatan brief tertulis akan sangat berisiko mengakibatkan...", opts: ["Karya menjadi mahakarya", "Pengerjaan sangat cepat", "Desain ditolak karena tidak sesuai visi klien", "Klien langsung puas", "Desain otomatis bagus"], ans: 2 },
+                    { q: "Menerjemahkan deskripsi tulisan dari dokumen brief menjadi sketsa visual kasar adalah bagian dari strategi...", opts: ["Distribusi massal", "Penggandaan karya", "Penjilidan berkas", "Pemasaran akhir", "Kreatif & Konsep Perancangan"], ans: 4 },
+                    { q: "Berikut ini, pihak yang biasanya tidak berdiskusi langsung dalam perumusan isi Design Brief di awal proyek adalah...", opts: ["Klien/Pemilik Usaha", "Manajer Proyek", "Desainer Utama", "Pemasok Kertas (Supplier)", "Art Director"], ans: 3 }
+                ],
+                esai: [
+                    { type: "Analisis", q: "Mengapa kesepakatan mengenai ruang lingkup (scope of work) dan tenggat waktu (deadline) wajib tertulis di dalam brief?" },
+                    { type: "Studi Kasus", q: "Klien mengirimkan brief yang mengatakan target audiensnya adalah 'Semua orang dari bayi sampai lansia'. Sebagai desainer, mengapa Anda harus menolak pernyataan audiens tersebut dan memintanya lebih spesifik?" },
+                    { type: "Penerapan", q: "Berikan contoh 3 pertanyaan klarifikasi yang harus Anda tanyakan jika klien hanya berkata 'Saya mau logo yang terlihat modern'!" },
+                    { type: "Evaluasi", q: "Jelaskan mengapa desainer tidak boleh langsung menyalakan komputer dan membuat desain sebelum dokumen brief disetujui (di-ACC) oleh klien!" },
+                    { type: "Praktik", q: "Rangkumlah sebuah obyektif/tujuan kampanye jika SMK PGRI 2 Kota Jambi ingin membuat poster untuk mengurangi sampah plastik di area kantin!" }
+                ]
+            },
+            6: {
+                title: "PENERAPAN RANCANGAN VISUAL DALAM PROYEK",
+                level: "Kelas XI/XII SMK (Fase F)",
+                pg: [
+                    { q: "Langkah teknis yang paling tepat dilakukan pertama kali tepat setelah dokumen brief disepakati adalah...", opts: ["Langsung merender", "Menagih sisa uang", "Mengirim ke percetakan", "Membuat sketsa kasar / brainstorming", "Mematikan komputer"], ans: 3 },
+                    { q: "Alat bantu visual berupa susunan gambar panel berurutan untuk menerjemahkan naskah video disebut...", opts: ["Wireframe", "Mind-map", "Poster", "Storyboard", "Moodboard"], ans: 3 },
+                    { q: "Jika brief klien berbunyi 'Desain harus berkesan premium dan elegan', pemilihan elemen visual yang paling tepat adalah...", opts: ["Warna neon mencolok", "Bentuk zigzag tebal", "Warna hitam elegan dengan font tipis", "Ornamen kartun", "Grafiti warna-warni"], ans: 2 },
+                    { q: "Dalam proyek pembuatan profil sekolah, anggota tim yang bertanggung jawab mengatur transisi potongan gambar dan suara disebut...", opts: ["Copywriter", "Desainer Grafis", "Animator 3D", "Video Editor", "Kameramen"], ans: 3 },
+                    { q: "Brief berbunyi 'Proyek ini untuk remaja pria BMX yang energik'. Elemen huruf (font) apa yang cocok?", opts: ["Kaligrafi kuno", "Mesin ketik", "Tipis dan formal", "Huruf tebal, miring, dinamis", "Huruf laporan resmi"], ans: 3 },
+                    { q: "Saat mengerjakan proyek kelompok, tindakan wajib agar tim tidak bekerja melenceng dari panduan klien adalah...", opts: ["Bekerja sendiri-sendiri", "Mengubah brief", "Mengganti ketua tim", "Mengerjakan semua sendiri", "Melakukan cek silang (cross-check) progres tim"], ans: 4 },
+                    { q: "Apabila klien meminta revisi yang sangat buruk dan akan merusak estetika desain, sikap desainer profesional adalah...", opts: ["Menghina selera klien", "Menuruti saja sambil marah", "Meninggalkan proyek", "Memblokir kontak klien", "Memberi argumen penolakan halus & opsi visual lain"], ans: 4 },
+                    { q: "Sketsa antarmuka kasar berisikan garis dan kotak untuk menentukan posisi fitur aplikasi disebut...", opts: ["Moodboard", "Mockup", "Storyboard", "Wireframe", "Typography"], ans: 3 },
+                    { q: "Apa yang dimaksud dengan mencari jalan tengah (win-win solution) saat menghadapi revisi klien?", opts: ["Desainer menang mutlak", "Klien puas tapi desain hancur", "Memaksa selera desainer", "Proyek dibatalkan sepihak", "Memuaskan tujuan klien tanpa merusak standar desain"], ans: 4 },
+                    { q: "Proses mengubah gagasan tulisan menjadi aset ilustrasi gambar digital adalah tanggung jawab seorang...", opts: ["Programmer", "Fotografer", "Penulis naskah", "Sutradara", "Ilustrator / Desainer"], ans: 4 }
+                ],
+                esai: [
+                    { type: "Analisis", q: "Mengapa dalam pembuatan karya video promosi, tim wajib menyusun Storyboard sebelum melakukan pengambilan gambar (shooting) di lapangan?" },
+                    { type: "Studi Kasus", q: "Klien meminta judul di poster diperbesar 3 kali lipat yang akan merusak White Space. Berikan solusi alternatif teknisnya agar judul tetap mencolok tanpa harus dibesarkan ekstrem!" },
+                    { type: "Penerapan", q: "Sebutkan 3 jenis pembagian tugas kerja (role) yang spesifik jika Anda mengerjakan proyek desain antarmuka (UI) secara berkelompok!" },
+                    { type: "Evaluasi", q: "Mengapa seorang desainer DKV tidak boleh merasa baper (bawa perasaan) jika hasil sketsa kasarnya mendapat revisi atau ditolak oleh Art Director?" },
+                    { type: "Praktik", q: "Jika brief meminta Anda menonjolkan fasilitas mesin bengkel terbaru di sekolah, bagaimana komposisi letak (layout) foto bengkel tersebut di dalam brosur?" }
+                ]
+            },
+            7: {
+                title: "TAHAPAN & METODE PERANCANGAN SISTEMATIS",
+                level: "Kelas XII SMK (Fase F)",
+                pg: [
+                    { q: "Metode pemecahan masalah kreatif yang dilakukan secara berpusat pada empati pengguna disebut...", opts: ["Design Impulsive", "Graphic Method", "Design Thinking", "Creative Arts", "Visual Coding"], ans: 2 },
+                    { q: "Tahap pertama dalam perancangan sistematis untuk memahami hambatan dan perasaan pengguna secara langsung adalah...", opts: ["Purwarupa", "Empati (Empathize)", "Uji Coba", "Ideasi", "Distribusi"], ans: 1 },
+                    { q: "Merumuskan temuan riset menjadi satu kalimat permasalahan utama yang fokus dilakukan pada fase...", opts: ["Definisi (Define)", "Pembuatan sketsa", "Uji coba produk", "Proses cetak", "Pewarnaan visual"], ans: 0 },
+                    { q: "Sesi diskusi kelompok untuk melontarkan dan menempelkan ide-ide liar sebanyak mungkin tanpa kritik disebut...", opts: ["Interrogating", "Brainstorming (Ideasi)", "Briefing", "Testing", "Pitching"], ans: 1 },
+                    { q: "Apa aturan utama saat melakukan brainstorming di awal proyek?", opts: ["Ide jelek harus dihina", "Hanya ketua yang bicara", "Dilarang mengkritik ide yang masuk", "Dibatasi 5 menit saja", "Harus langsung pakai komputer"], ans: 2 },
+                    { q: "Membuat model simulasi desain setengah jadi atau draf kasar untuk diuji coba ke audiens disebut fase...", opts: ["Empati", "Purwarupa (Prototyping)", "Implementasi akhir", "Definisi masalah", "Presentasi Klien"], ans: 1 },
+                    { q: "Tujuan dari tahap Testing (Uji Coba) purwarupa kepada pengguna sungguhan adalah...", opts: ["Meminta uang bayaran", "Melihat apakah desain berhasil memecahkan masalah", "Sekadar pamer", "Menyombongkan skill", "Mengganti brief"], ans: 1 },
+                    { q: "Dalam alur kerja sistematis, apa tindakan yang benar jika purwarupa visual ternyata gagal saat diuji coba?", opts: ["Berhenti mendesain", "Menyalahkan audiens", "Melakukan revisi/iterasi kembali ke tahap ideasi", "Menggugat klien", "Tetap mencetaknya"], ans: 2 },
+                    { q: "Eksplorasi berupa banyak alternatif coretan ide kasar berukuran kecil di kertas untuk menemukan komposisi terbaik disebut...", opts: ["Sketsa Final", "Sketsa Masterpiece", "Seni Rupa Murni", "Sketsa Thumbnail", "Manipulasi Digital"], ans: 3 },
+                    { q: "Keunggulan merancang karya desain menggunakan metode terstruktur dibandingkan tebakan impulsif (asal buat) adalah...", opts: ["Desain impulsif lebih murah", "Desain impulsif lebih di-ACC", "Desain terstruktur berbasis solusi masalah nyata", "Tidak butuh diskusi", "Prosesnya sangat cepat"], ans: 2 }
+                ],
+                esai: [
+                    { type: "Analisis", q: "Mengapa metode Design Thinking selalu meletakkan tahap Empati (memahami pengguna) di urutan paling pertama sebelum mencari ide?" },
+                    { type: "Studi Kasus", q: "Brosur kesehatan yang Anda tempel di mading sering diabaikan siswa. Saat diuji coba (testing), siswa mengeluh teksnya terlalu panjang. Apa iterasi (perbaikan) yang harus Anda lakukan?" },
+                    { type: "Penerapan", q: "Apa fungsi membuat 3 atau 4 sketsa thumbnail (alternatif) sebelum memindahkan desain ke dalam komputer?" },
+                    { type: "Evaluasi", q: "Jelaskan mengapa di dalam sesi curah gagasan (Brainstorming) anggota tim dilarang saling mengkritik ide temannya?" },
+                    { type: "Praktik", q: "Rancanglah 1 pernyataan masalah (fase Definisi) mengenai fenomena siswa yang sering terlambat masuk kelas!" }
+                ]
+            },
+            8: {
+                title: "PENGELOLAAN PROSES PRODUKSI DESAIN",
+                level: "Kelas XII SMK (Fase F)",
+                pg: [
+                    { q: "Proses pengelolaan siklus proyek karya desain secara umum selalu dibagi menjadi 3 tahapan, yaitu...", opts: ["Konsep, Brief, Produksi", "Sketsa, Pewarnaan, Penyimpanan", "Empati, Ideasi, Testing", "Ide awal, Percetakan, Distribusi", "Pra-Produksi, Produksi, Pasca-Produksi"], ans: 4 },
+                    { q: "Kegiatan riset mendalam, penentuan jadwal kerja (timeline), dan perancangan storyboard masuk ke dalam tahap...", opts: ["Produksi Cetak", "Pra-Produksi", "Produksi Inti", "Pasca-Produksi Akhir", "Distribusi massal"], ans: 1 },
+                    { q: "Eksekusi pengerjaan teknis utama seperti menyusun vektor, layouting halaman, atau perekaman video dilakukan pada fase...", opts: ["Perencanaan Awal", "Pasca-Produksi", "Penggandaan karya", "Presentasi Klien", "Produksi"], ans: 4 },
+                    { q: "Penyelesaian akhir proyek seperti pengecekan kualitas gambar (rendering), atau color grading masuk ke dalam tahap...", opts: ["Pra-Produksi", "Produksi Inti", "Persiapan Awal", "Penulisan Naskah", "Pasca-Produksi"], ans: 4 },
+                    { q: "Bahaya terbesar jika tim desainer membuang terlalu banyak waktu santai di tahap Pra-Produksi adalah...", opts: ["Kualitas desain membaik", "Waktu tahap Produksi & Quality Control menjadi sangat sempit", "Klien menambah uang", "File desain mengecil", "Komputer tidak panas"], ans: 1 },
+                    { q: "Menyerahkan file final antarmuka UI/UX beserta asetnya agar mudah dikerjakan oleh Programmer dikenal dengan proses...", opts: ["Rendering video", "Shooting", "Color Grading", "Hand-off", "Export Print"], ans: 3 },
+                    { q: "Saat mengirimkan fail InDesign (.indd) ke pihak luar, mengapa fail foto dan huruf (font) harus disertakan (di-package)?", opts: ["Agar fail membesar", "Agar komputer berat", "Agar bisa dienkripsi", "Menghemat warna", "Agar foto/huruf tidak hilang (missing link) di komputer tujuan"], ans: 4 },
+                    { q: "Prosedur krusial yang wajib dilakukan studio desain untuk mencegah hilangnya karya akibat mati listrik atau hardisk rusak adalah...", opts: ["Mematikan PC rutin", "Mencetak setiap jam", "Simpan di Desktop", "Kirim lewat WA", "Melakukan pencadangan data (Backup) ke Cloud"], ans: 4 },
+                    { q: "Jika Anda akan mengirim desain poster final ke percetakan dan tidak ingin fail mentahnya berantakan (missing font), format ekspor paling aman adalah....", opts: [".PSD", ".AI", ".INDD", ".MP4", ".PDF (Print)"], ans: 4 },
+                    { q: "Tujuan utama melakukan prosedur Quality Control (Kendali Mutu) sebelum hasil desain dikirim ke klien adalah...", opts: ["Memperlambat kerja", "Memastikan tidak ada salah ketik (typo) & sesuai brief", "Menambah biaya klien", "Merombak ide lagi", "Menyenangkan desainer"], ans: 1 }
+                ],
+                esai: [
+                    { type: "Analisis", q: "Mengapa seorang desainer DKV dilarang menyerahkan format fail mentah berlapis terbuka (Open Source File seperti .psd atau .ai) kepada percetakan tanpa diubah (ekspor) ke bentuk gambar tertutup (flatten) terlebih dahulu?" },
+                    { type: "Studi Kasus", q: "Proyek UI desain aplikasi 'Food Dika' sudah disetujui. Sekarang Anda masuk ke tahap Hand-off. Informasi teknis apa saja yang wajib Anda sertakan di samping desain agar mudah dipahami Programmer?" },
+                    { type: "Penerapan", q: "Dalam proyek berdurasi total 4 minggu, menurut Anda bagaimana persentase waktu ideal yang harus dibagi ke dalam fase Pra, Produksi, dan Pasca?" },
+                    { type: "Evaluasi", q: "Apa jadinya jika tahap evaluasi Pasca-Produksi dilewati dan desain baliho yang berisi typo (salah ketik) fatal langsung dicetak ribuan lembar?" },
+                    { type: "Praktik", q: "Rangkumlah 3 kegiatan teknis utama yang harus Anda lakukan jika konsentrasi proyek Anda adalah Video Editing pada saat fase Produksi!" }
+                ]
+            }
+        };
+
+        let currentModule = 1;
+
+        function loadAsesmen(id, btnElement) {
+            currentModule = id;
+            const data = asesmenData[id];
+            
+            // Atur Tab Aktif
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            if(!data) {
+                document.getElementById('soal-container').innerHTML = `<p class="text-center text-slate-400 py-10">Materi Asesmen ${id} belum tersedia.</p>`;
+                return;
+            }
+
+            // Atur Judul
+            document.getElementById('asesmen-title').innerText = `ASESMEN ${id}: ${data.title}`;
+            document.getElementById('asesmen-subtitle').innerText = `Evaluasi Pemahaman Materi Ajar ${id} — Elemen DKV (${data.level})`;
+            
+            // Sembunyikan hasil validasi sebelumnya
+            document.getElementById('hasil-validasi').classList.add('hidden');
+
+            // Render Pilihan Ganda
+            let pgHTML = '';
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            data.pg.forEach((item, index) => {
+                pgHTML += `
+                <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700/50" data-qindex="${index}">
+                    <p class="text-slate-200 text-sm md:text-base font-medium mb-4 leading-relaxed"><span class="text-blue-400 font-bold mr-1">${index + 1}.</span> ${item.q}</p>
+                    <div class="space-y-2 pl-4">
+                `;
+                item.opts.forEach((opt, optIndex) => {
+                    pgHTML += `
+                        <label class="pg-option group">
+                            <input type="radio" name="pg_mod_${id}_q_${index}" value="${optIndex}">
+                            <span class="text-sm text-slate-300 group-hover:text-white leading-tight">
+                                <span class="font-bold text-slate-500 mr-2">${labels[optIndex]}.</span> ${opt}
+                            </span>
+                        </label>
+                    `;
+                });
+                pgHTML += `</div></div>`;
+            });
+            document.getElementById('pg-list').innerHTML = pgHTML;
+
+            // Render Esai
+            let esaiHTML = '';
+            data.esai.forEach((item, index) => {
+                esaiHTML += `
+                <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700/50">
+                    <p class="text-slate-200 text-sm md:text-base font-medium mb-3 leading-relaxed">
+                        <span class="bg-amber-500/20 text-amber-400 text-[10px] px-2 py-1 rounded border border-amber-500/30 mr-2 uppercase tracking-wider">${item.type}</span>
+                        <span class="font-bold text-slate-400 mr-1">${index + 1}.</span> ${item.q}
+                    </p>
+                    <textarea class="input-dark w-full px-4 py-3 rounded-lg text-sm resize-y" rows="4" placeholder="Ketikkan argumen dan jawaban Anda di sini..."></textarea>
+                </div>
+                `;
+            });
+            document.getElementById('esai-list').innerHTML = esaiHTML;
+        }
+
+        function cekPilihanGanda() {
+            const data = asesmenData[currentModule];
+            if(!data) return;
+
+            let skor = 0;
+            const poinPerSoal = 10;
+            let semuaTerjawab = true;
+
+            data.pg.forEach((item, index) => {
+                const radios = document.getElementsByName(`pg_mod_${currentModule}_q_${index}`);
+                let adaJawaban = false;
+                for(let radio of radios) { if(radio.checked) adaJawaban = true; }
+                if(!adaJawaban) semuaTerjawab = false;
+            });
+
+            if(!semuaTerjawab) {
+                alert("Harap jawab semua soal pilihan ganda terlebih dahulu sebelum mengecek hasil!");
+                return;
+            }
+
+            // Kunci semua radio button dan hapus styling lama
+            document.querySelectorAll(`input[type="radio"]`).forEach(radio => {
+                radio.disabled = true;
+                radio.closest('.pg-option').classList.remove('correct', 'wrong');
+            });
+
+            data.pg.forEach((item, index) => {
+                const radios = document.getElementsByName(`pg_mod_${currentModule}_q_${index}`);
+                for (let i = 0; i < radios.length; i++) {
+                    const radio = radios[i];
+                    const parentLabel = radio.closest('.pg-option');
+
+                    if (radio.checked) {
+                        if (parseInt(radio.value) === item.ans) {
+                            parentLabel.classList.add('correct');
+                            skor += poinPerSoal;
+                        } else {
+                            parentLabel.classList.add('wrong');
+                        }
+                    }
+                    
+                    // Tandai jawaban yang benar meskipun tidak dipilih/salah pilih
+                    if (parseInt(radio.value) === item.ans) {
+                        parentLabel.classList.add('correct');
+                    }
+                }
+            });
+
+            // Tampilkan Skor
+            const hasilDiv = document.getElementById('hasil-validasi');
+            document.getElementById('skor-pg').innerText = skor;
+            hasilDiv.classList.remove('hidden');
+            
+            // Scroll ke hasil
+            hasilDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function kirimJawaban() {
+            const btn = document.querySelector('button[onclick="kirimJawaban()"]');
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert("Berhasil! Jawaban Asesmen Anda telah tersimpan.");
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> Terkirim`;
+                btn.classList.replace('bg-blue-600', 'bg-emerald-600');
+                btn.classList.replace('hover:bg-blue-500', 'hover:bg-emerald-500');
+                btn.classList.replace('shadow-[0_0_15px_rgba(37,99,235,0.4)]', 'shadow-[0_0_15px_rgba(16,185,129,0.4)]');
+            }, 1000);
+        }
+
+        // Muat Asesmen 1 saat halaman pertama dibuka
+        window.onload = () => {
+            const firstTab = document.querySelectorAll('.tab-btn')[1]; // Tab ke-2 (setelah Home)
+            loadAsesmen(1, firstTab);
+        };
+    </script>
+</body>
+</html>

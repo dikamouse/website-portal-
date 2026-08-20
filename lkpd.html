@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LKPD DKV - SMK PGRI 2 Kota Jambi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#242a3a",
+                      "tertiary-fixed": "#6ffbbe",
+                      "surface": "#0d1322",
+                      "outline": "#8d90a0",
+                      "primary-container": "#2563eb",
+                      "surface-container-highest": "#2f3445",
+                      "surface-bright": "#33394a",
+                      "on-error": "#690005",
+                      "on-background": "#dde2f8",
+                      "surface-tint": "#b4c5ff",
+                      "tertiary": "#4edea3",
+                      "on-secondary-fixed": "#001e2c",
+                      "secondary-container": "#00a6e0",
+                      "surface-container-lowest": "#080e1d",
+                      "surface-variant": "#2f3445",
+                      "primary-fixed": "#dbe1ff",
+                      "on-primary": "#002a78",
+                      "on-primary-container": "#eeefff",
+                      "surface-container-low": "#151b2b",
+                      "on-surface": "#dde2f8",
+                      "surface-dim": "#0d1322",
+                      "secondary": "#7bd0ff",
+                      "surface-container": "#191f2f",
+                      "primary": "#b4c5ff",
+                      "background": "#0d1322"
+              },
+              "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+              "spacing": { "container-max": "1200px", "xl": "64px", "md": "24px", "sm": "16px", "xs": "8px", "lg": "40px" },
+              "fontFamily": {
+                      "label-md": ["Inter"], "headline-lg": ["Hanken Grotesk"], "body-lg": ["Inter"],
+                      "body-md": ["Inter"], "headline-lg-mobile": ["Hanken Grotesk"], "caption": ["Inter"], "headline-md": ["Hanken Grotesk"]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: theme('colors.surface-container'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.surface-variant'); border-radius: theme('borderRadius.full'); }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+        
+        /* HEADER STICKY KUAT */
+        .glass-header { 
+            background: rgba(46, 63, 106, 0.85); 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px); 
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .lkpd-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .lkpd-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Style aktif untuk Tab */
+        .tab-btn.active { background-color: theme('colors.primary-container'); color: theme('colors.on-primary-container'); box-shadow: 0 0 20px rgba(37,99,235,0.4); transform: scale(0.98); }
+        .tab-btn:not(.active) { color: theme('colors.outline'); }
+        .tab-btn:not(.active):hover { background-color: rgba(47, 52, 69, 0.6); color: theme('colors.secondary'); }
+
+        /* Kustom Input Agar Berwarna */
+        input, textarea { background-color: rgba(0,0,0,0.2) !important; border-color: rgba(255,255,255,0.1) !important; color: #fff !important; }
+        input:focus, textarea:focus { border-color: theme('colors.primary-container') !important; box-shadow: 0 0 10px rgba(37,99,235,0.3) !important; outline: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md">
+
+    <!-- TopAppBar (LOGO DAN TAB YANG SELALU DI ATAS) -->
+    <header class="glass-header w-full">
+        <div class="flex flex-col items-center justify-between w-full py-4 px-6 md:px-12 max-w-container-max mx-auto gap-4">
+            <div class="flex flex-col items-center text-center">
+                <img alt="School Logo" class="w-16 h-16 rounded-full mb-2 object-cover ring-2 ring-primary-container shadow-[0_0_20px_rgba(37,99,235,0.6)]" src="img/logosmk.png"/>
+                <h1 class="text-headline-md font-headline-md font-bold text-white tracking-wide">Portal Pembelajaran Desain Komunikasi Visual</h1>
+                <p class="text-secondary font-label-md mt-1">SMK PGRI 2 Kota Jambi</p>
+                <p class="text-xs text-gray-400 mt-1">Pengembang: Agus Susanto, S.Kom.</p>
+            </div>
+            <div class="w-full overflow-x-auto pb-2 flex justify-start md:justify-center items-center gap-2">
+                <nav aria-label="Tabs" class="flex space-x-2" id="nav-tabs">
+                    <a class="tab-btn rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" href="index.html">
+                        <span class="material-symbols-outlined text-[20px]">home</span><span class="font-label-md whitespace-nowrap">Home</span>
+                    </a>
+                    <button class="tab-btn active rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" onclick="switchLKPD(1, this)">
+                        <span class="material-symbols-outlined text-[20px]">description</span><span class="font-label-md whitespace-nowrap">LKPD 1</span>
+                    </button>
+                    <button class="tab-btn rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" onclick="switchLKPD(2, this)">
+                        <span class="material-symbols-outlined text-[20px]">description</span><span class="font-label-md whitespace-nowrap">LKPD 2</span>
+                    </button>
+                    <button class="tab-btn rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" onclick="switchLKPD(3, this)">
+                        <span class="material-symbols-outlined text-[20px]">description</span><span class="font-label-md whitespace-nowrap">LKPD 3</span>
+                    </button>
+                    <button class="tab-btn rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" onclick="switchLKPD(4, this)">
+                        <span class="material-symbols-outlined text-[20px]">description</span><span class="font-label-md whitespace-nowrap">LKPD 4</span>
+                    </button>
+                    <button class="tab-btn rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" onclick="switchLKPD(5, this)">
+                        <span class="material-symbols-outlined text-[20px]">description</span><span class="font-label-md whitespace-nowrap">LKPD 5</span>
+                    </button>
+                    <button class="tab-btn rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" onclick="switchLKPD(6, this)">
+                        <span class="material-symbols-outlined text-[20px]">description</span><span class="font-label-md whitespace-nowrap">LKPD 6</span>
+                    </button>
+                    <button class="tab-btn rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" onclick="switchLKPD(7, this)">
+                        <span class="material-symbols-outlined text-[20px]">description</span><span class="font-label-md whitespace-nowrap">LKPD 7</span>
+                    </button>
+                    <button class="tab-btn rounded-lg px-4 py-2 flex items-center gap-2 transition-all duration-150" onclick="switchLKPD(8, this)">
+                        <span class="material-symbols-outlined text-[20px]">description</span><span class="font-label-md whitespace-nowrap">LKPD 8</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow w-full max-w-container-max mx-auto px-4 md:px-sm py-lg flex flex-col gap-lg mt-4">
+        
+        <!-- Action Bar -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface-container-low p-4 rounded-xl border border-outline-variant shadow-sm">
+            <div class="flex items-center gap-2 text-blue-300">
+                <span class="material-symbols-outlined">groups</span>
+                <span class="font-label-md text-label-md">Lembar Kerja Kelompok / Mandiri</span>
+            </div>
+            <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-label-md px-4 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-[0_0_15px_rgba(5,150,105,0.4)]">
+                <span class="material-symbols-outlined text-[20px]">print</span> Cetak / Simpan PDF
+            </button>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- LKPD 1 -->
+        <!-- ============================================== -->
+        <article id="lkpd-1" class="lkpd-content active bg-surface-container rounded-xl border border-outline-variant shadow-lg overflow-hidden relative">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="p-6 md:p-md flex flex-col gap-xl">
+                <!-- Title -->
+                <header class="text-center space-y-2 pb-6 border-b border-outline-variant/50">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-blue-400 font-bold tracking-tight drop-shadow-md">LEMBAR KERJA PESERTA DIDIK (LKPD 1)</h2>
+                    <p class="text-gray-300 text-body-lg">Materi: Prinsip Dasar Merancang Visual — Kelas XI SMK (Fase F)</p>
+                </header>
+                <!-- Identitas -->
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-blue-900/10 p-6 rounded-xl border border-blue-500/20">
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelompok / Anggota:</label><input class="w-full rounded-lg px-4 py-2" placeholder="Nama Kelompok / Ketua..." type="text"/></div>
+                    <div class="space-y-2 lg:col-span-2"><label class="block font-label-md text-blue-200">Nama Anggota Kelompok:</label><input class="w-full rounded-lg px-4 py-2" placeholder="1..., 2..., 3..." type="text"/></div>
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelas / Jurusan:</label><input class="w-full rounded-lg px-4 py-2" placeholder="Contoh: XI DKV 1" type="text"/></div>
+                    <div class="space-y-2 md:col-span-2 lg:col-span-1"><label class="block font-label-md text-blue-200">Tanggal Pengerjaan:</label><input class="w-full rounded-lg px-4 py-2 color-scheme-dark" type="date"/></div>
+                </section>
+                
+                <!-- Petunjuk -->
+                <section class="bg-indigo-900/20 border border-indigo-500/40 rounded-xl p-6 relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-indigo-500"></div>
+                    <h3 class="font-headline-md text-indigo-300 flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-indigo-400">info</span>📌 Petunjuk Pengerjaan Aktivitas:</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-300 pl-2">
+                        <li>Bacalah ringkasan <strong>Materi Ajar 1</strong> mengenai prinsip-prinsip dalam merancang komunikasi visual.</li>
+                        <li>Diskusikan bersama kelompok Anda untuk menyelesaikan setiap tahapan tugas analitis di bawah ini.</li>
+                        <li>Tuliskan hasil diskusi pada kolom jawaban yang tersedia secara lugas dan kritis.</li>
+                    </ol>
+                </section>
+
+                <!-- Act 1 (TEMA BIRU) -->
+                <section class="space-y-6">
+                    <div class="bg-blue-900/30 border border-blue-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-400/50"><span class="material-symbols-outlined text-blue-400">design_services</span></div>
+                        <h3 class="font-headline-md text-blue-200 font-bold">AKTIVITAS 1: Analisis Prinsip Dasar Merancang Visual</h3>
+                    </div>
+                    <p class="text-gray-300">Lengkapilah tabel analisis berikut mengenai poin inti dari prinsip-prinsip desain dalam merancang sebuah karya visual!</p>
+                    <div class="overflow-x-auto rounded-xl border border-blue-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead>
+                                <tr class="bg-blue-900/50 border-b border-blue-500/30">
+                                    <th class="p-4 font-bold text-blue-200 w-1/4">Prinsip Visual</th>
+                                    <th class="p-4 font-bold text-blue-200 w-1/3 border-l border-blue-500/30">Fokus Utama / Fungsi Komunikasi</th>
+                                    <th class="p-4 font-bold text-blue-200 w-2/5 border-l border-blue-500/30">Contoh Penerapan dalam Karya Desain</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-blue-900/50">
+                                <tr class="bg-black/20 hover:bg-blue-900/20 transition-colors">
+                                    <td class="p-4 font-semibold text-blue-100">Balance (Keseimbangan)</td>
+                                    <td class="p-4 border-l border-blue-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3">Menciptakan stabilitas visual agar desain tidak terasa "berat sebelah".</textarea></td>
+                                    <td class="p-4 border-l border-blue-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3">Membagi elemen gambar dan teks sama rata di sisi kiri dan kanan (simetris).</textarea></td>
+                                </tr>
+                                <tr class="bg-black/20 hover:bg-blue-900/20 transition-colors">
+                                    <td class="p-4 font-semibold text-blue-100">Emphasis (Penekanan)</td>
+                                    <td class="p-4 border-l border-blue-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3" placeholder="Tuliskan fungsi Emphasis..."></textarea></td>
+                                    <td class="p-4 border-l border-blue-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3" placeholder="Tuliskan contoh penerapan Emphasis..."></textarea></td>
+                                </tr>
+                                <tr class="bg-black/20 hover:bg-blue-900/20 transition-colors">
+                                    <td class="p-4 font-semibold text-blue-100">Space (Ruang Kosong)</td>
+                                    <td class="p-4 border-l border-blue-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3" placeholder="Tuliskan fungsi Space..."></textarea></td>
+                                    <td class="p-4 border-l border-blue-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3" placeholder="Tuliskan contoh penerapan Space..."></textarea></td>
+                                </tr>
+                                <tr class="bg-black/20 hover:bg-blue-900/20 transition-colors">
+                                    <td class="p-4 font-semibold text-blue-100">Simplicity (Kesederhanaan)</td>
+                                    <td class="p-4 border-l border-blue-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3" placeholder="Tuliskan fungsi Simplicity..."></textarea></td>
+                                    <td class="p-4 border-l border-blue-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3" placeholder="Tuliskan contoh penerapan Simplicity..."></textarea></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Act 2 (TEMA ORANYE / AMBER) -->
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-amber-900/30 border border-amber-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-400/50"><span class="material-symbols-outlined text-amber-400">campaign</span></div>
+                        <h3 class="font-headline-md text-amber-200 font-bold">AKTIVITAS 2: Studi Kasus Komunikasi Visual & Klien</h3>
+                    </div>
+                    <div class="bg-orange-900/20 border border-orange-500/40 rounded-xl p-6 border-l-4 border-l-orange-500">
+                        <h4 class="font-label-md text-orange-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus Proyek Desain:</h4>
+                        <p class="text-orange-100 text-sm leading-relaxed">Panitia Penerimaan Peserta Didik Baru (PPDB) SMK PGRI 2 Kota Jambi menolak rancangan awal poster pendaftaran yang dibuat oleh tim Anda. Klien (panitia) mengeluhkan bahwa "Posternya terlalu ramai, banyak sekali jenis huruf yang dipakai, dan tanggal batas akhir pendaftaran justru tidak terlihat karena tertumpuk banyak gambar ilustrasi."</p>
+                    </div>
+                    <div class="space-y-6 bg-black/20 p-6 rounded-xl border border-amber-500/20">
+                        <div class="space-y-3">
+                            <label class="block font-label-md text-amber-200">1. Berdasarkan keluhan klien di atas, prinsip desain apa saja yang telah dilanggar oleh tim Anda saat membuat poster tersebut? Jelaskan alasannya!</label>
+                            <textarea class="w-full rounded-lg px-4 py-3 border-l-4 border-l-amber-500" rows="4" placeholder="Jawaban kelompok Anda..."></textarea>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="block font-label-md text-amber-200">2. Langkah perbaikan konkret apa yang akan kelompok Anda lakukan untuk memperbaiki tata letak poster tersebut agar pesan pendaftaran tersampaikan dengan jelas?</label>
+                            <textarea class="w-full rounded-lg px-4 py-3 border-l-4 border-l-amber-500" rows="4" placeholder="Jawaban kelompok Anda..."></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Act 3 (TEMA HIJAU / EMERALD) -->
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-emerald-900/30 border border-emerald-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-400/50"><span class="material-symbols-outlined text-emerald-400">psychology</span></div>
+                        <h3 class="font-headline-md text-emerald-200 font-bold">AKTIVITAS 3: Refleksi Sikap Profesional di Lingkungan SMK</h3>
+                    </div>
+                    <p class="text-emerald-100">Seorang desainer grafis tidak hanya dinilai dari hasil gambarnya, tetapi juga dari sikap profesional dan profil pelajarnya. Hubungkan sikap kerja desainer dengan kehidupan nyata Anda di laboratorium komputer/bengkel DKV!</p>
+                    <div class="overflow-x-auto rounded-xl border border-emerald-500/30">
+                        <table class="w-full text-left border-collapse min-w-full">
+                            <thead>
+                                <tr class="bg-emerald-900/50 border-b border-emerald-500/30">
+                                    <th class="p-4 font-bold text-emerald-200 w-1/3">Sikap Profesional Desainer</th>
+                                    <th class="p-4 font-bold text-emerald-200 w-2/3 border-l border-emerald-500/30">Contoh Penerapan Konkret Siswa di Lab DKV SMK PGRI 2 Kota Jambi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-emerald-900/50">
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors">
+                                    <td class="p-4 font-semibold text-emerald-100">Kejujuran Karya (Orisinalitas)</td>
+                                    <td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="2">Tidak menjiplak (plagiasi) karya desain milik orang lain dari internet dan mengakuinya sebagai tugas sendiri.</textarea></td>
+                                </tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 font-semibold text-emerald-100">Toleransi & Menerima Kritik</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="2" placeholder="Contoh penerapan..."></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 font-semibold text-emerald-100">Kepatuhan pada Prosedur (K3LH)</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="2" placeholder="Contoh penerapan..."></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 font-semibold text-emerald-100">Kolaborasi Tim Kerja</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="2" placeholder="Contoh penerapan..."></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Nilai & Paraf -->
+                <div class="pt-8 border-t border-outline-variant mt-6 flex justify-between items-end">
+                    <button class="bg-blue-600 hover:bg-blue-500 text-white font-label-md px-8 py-3 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                        <span class="material-symbols-outlined">save</span> Simpan Pekerjaan
+                    </button>
+                    <div class="text-center border-t-2 border-outline-variant pt-4 w-48">
+                        <p class="font-label-md text-gray-400 mb-12">Paraf Guru Mata Pelajaran:</p>
+                        <p class="font-bold text-white"> Agus Susanto, S.Kom. </p>
+                        <p class="text-green-400 font-bold mt-2 text-lg border border-green-500/50 rounded-lg py-1 bg-green-900/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Nilai: .............</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ============================================== -->
+        <!-- LKPD 2 -->
+        <!-- ============================================== -->
+        <article id="lkpd-2" class="lkpd-content bg-surface-container rounded-xl border border-outline-variant shadow-lg overflow-hidden relative">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="p-6 md:p-md flex flex-col gap-xl">
+                <!-- Title -->
+                <header class="text-center space-y-2 pb-6 border-b border-outline-variant/50">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-blue-400 font-bold tracking-tight drop-shadow-md">LEMBAR KERJA PESERTA DIDIK (LKPD 2)</h2>
+                    <p class="text-gray-300 text-body-lg">Materi: Komunikator, Komunikan & Media Komunikasi — Kelas XI SMK (Fase F)</p>
+                </header>
+                <!-- Identitas -->
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-blue-900/10 p-6 rounded-xl border border-blue-500/20">
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelompok / Anggota:</label><input class="w-full rounded-lg px-4 py-2" placeholder="Nama Kelompok / Ketua..." type="text"/></div>
+                    <div class="space-y-2 lg:col-span-2"><label class="block font-label-md text-blue-200">Nama Anggota Kelompok:</label><input class="w-full rounded-lg px-4 py-2" placeholder="1..., 2..., 3..." type="text"/></div>
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelas / Jurusan:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2 md:col-span-2 lg:col-span-1"><label class="block font-label-md text-blue-200">Tanggal Pengerjaan:</label><input class="w-full rounded-lg px-4 py-2 color-scheme-dark" type="date"/></div>
+                </section>
+                
+                <!-- Petunjuk -->
+                <section class="bg-indigo-900/20 border border-indigo-500/40 rounded-xl p-6 relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-indigo-500"></div>
+                    <h3 class="font-headline-md text-indigo-300 flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-indigo-400">info</span>📌 Petunjuk Pengerjaan Aktivitas:</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-300 pl-2">
+                        <li>Bacalah secara cermat dua narasi studi kasus di bawah ini.</li>
+                        <li>Diskusikan bersama kelompok Anda untuk menjawab 4 pertanyaan pada masing-masing kasus.</li>
+                        <li>Tuliskan jawaban pada kolom yang tersedia dengan bahasa yang jelas dan logis.</li>
+                    </ol>
+                </section>
+                
+                <!-- STUDI KASUS 1 (TEMA ORANYE) -->
+                <section class="space-y-6">
+                    <div class="bg-amber-900/30 border border-amber-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-400/50"><span class="material-symbols-outlined text-amber-400">campaign</span></div>
+                        <h3 class="font-headline-md text-amber-200 font-bold">STUDI KASUS 1: Kampanye Promosi Sekolah</h3>
+                    </div>
+                    <div class="bg-orange-900/20 border border-orange-500/40 rounded-xl p-6 border-l-4 border-l-orange-500">
+                        <h4 class="font-label-md text-orange-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-orange-100 text-sm leading-relaxed">SMK PGRI 2 Kota Jambi berencana membuat kampanye promosi untuk menarik minat pendaftaran siswa baru. Pihak sekolah menginginkan video promosi berdurasi 10 menit yang berisi pidato resmi dan menampilkan grafik data kelulusan yang kaku. Namun, tim desainer dari jurusan DKV menyadari bahwa target utama yang menonton video ini adalah anak-anak SMP usia 13-15 tahun yang mudah bosan.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-amber-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead>
+                                <tr class="bg-amber-900/50 border-b border-amber-500/30">
+                                    <th class="p-4 font-bold text-amber-200 w-12 text-center">No.</th>
+                                    <th class="p-4 font-bold text-amber-200 w-2/5 border-l border-amber-500/30">Pertanyaan Analisis</th>
+                                    <th class="p-4 font-bold text-amber-200 w-auto border-l border-amber-500/30">Jawaban Hasil Diskusi Kelompok</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-amber-900/50">
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">1.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Identifikasi secara spesifik, siapa yang bertindak sebagai Komunikator dan siapa yang menjadi Komunikan dalam proyek kampanye promosi ini?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">2.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Berdasarkan karakteristik psikologis komunikan (remaja SMP), gaya visual dan gaya bahasa (copywriting) seperti apa yang seharusnya digunakan agar pesan pendaftaran menarik perhatian mereka?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">3.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Jika kampanye tetap menggunakan format pidato resmi 10 menit (sesuai keinginan awal), dampak atau risiko kegagalan komunikasi apa yang akan terjadi pada target audiens?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">4.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Tentukan 2 Media Komunikasi digital masa kini yang paling efektif untuk menayangkan promosi tersebut, dan berikan alasan logis mengapa media itu dipilih!</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- STUDI KASUS 2 (TEMA HIJAU) -->
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-emerald-900/30 border border-emerald-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-400/50"><span class="material-symbols-outlined text-emerald-400">phone_iphone</span></div>
+                        <h3 class="font-headline-md text-emerald-200 font-bold">STUDI KASUS 2: Mendesain UI (Antarmuka) Aplikasi "Food Dika"</h3>
+                    </div>
+                    <div class="bg-emerald-900/20 border border-emerald-500/40 rounded-xl p-6 border-l-4 border-l-emerald-500">
+                        <h4 class="font-label-md text-emerald-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-emerald-100 text-sm leading-relaxed">Tim Anda sedang merancang desain User Interface (UI) untuk aplikasi pemesanan makanan bernama "Food Dika". Klien memberikan instruksi khusus: "Aplikasi ini tidak hanya dipakai oleh anak muda, tetapi harus sangat mudah digunakan oleh orang tua atau lansia yang matanya sudah rabun dan tidak terlalu paham teknologi."</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-emerald-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead>
+                                <tr class="bg-emerald-900/50 border-b border-emerald-500/30">
+                                    <th class="p-4 font-bold text-emerald-200 w-12 text-center">No.</th>
+                                    <th class="p-4 font-bold text-emerald-200 w-2/5 border-l border-emerald-500/30">Pertanyaan Analisis</th>
+                                    <th class="p-4 font-bold text-emerald-200 w-auto border-l border-emerald-500/30">Jawaban Hasil Diskusi Kelompok</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-emerald-900/50">
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">1.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Apa kendala terbesar yang biasanya dialami oleh Komunikan Lansia saat berhadapan dengan layar media digital dibandingkan dengan anak muda?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">2.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Sebagai desainer UI, keputusan teknis apa yang harus Anda terapkan pada prinsip Tipografi agar menu makanan di "Food Dika" bisa dibaca lansia?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">3.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Jika merancang tombol 'Pesan', apakah penggunaan ikon gambar saja tanpa teks penjelasan merupakan langkah tepat untuk audiens ini? Jelaskan!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">4.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Bagaimana strategi visual Anda dalam menerapkan prinsip Space pada desain aplikasi agar pengguna lansia tidak salah pencet menu?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Nilai & Paraf -->
+                <div class="pt-8 border-t border-outline-variant mt-6 flex justify-between items-end">
+                    <button class="bg-blue-600 hover:bg-blue-500 text-white font-label-md px-8 py-3 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                        <span class="material-symbols-outlined">save</span> Simpan Pekerjaan
+                    </button>
+                    <div class="text-center border-t-2 border-outline-variant pt-4 w-48">
+                        <p class="font-label-md text-gray-400 mb-12">Paraf Guru Mata Pelajaran:</p>
+                        <p class="font-bold text-white"> Agus Susanto, S.Kom. </p>
+                        <p class="text-green-400 font-bold mt-2 text-lg border border-green-500/50 rounded-lg py-1 bg-green-900/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Nilai: .............</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ============================================== -->
+        <!-- LKPD 3 -->
+        <!-- ============================================== -->
+        <article id="lkpd-3" class="lkpd-content bg-surface-container rounded-xl border border-outline-variant shadow-lg overflow-hidden relative">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="p-6 md:p-md flex flex-col gap-xl">
+                <header class="text-center space-y-2 pb-6 border-b border-outline-variant/50">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-blue-400 font-bold tracking-tight drop-shadow-md">LEMBAR KERJA PESERTA DIDIK (LKPD 3)</h2>
+                    <p class="text-gray-300 text-body-lg">Materi: Persiapan Kerja & Prosedur Operasional Standar (POS) — Kelas XI SMK</p>
+                </header>
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-blue-900/10 p-6 rounded-xl border border-blue-500/20">
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelompok / Anggota:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2 lg:col-span-2"><label class="block font-label-md text-blue-200">Nama Anggota Kelompok:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelas / Jurusan:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                </section>
+                
+                <!-- STUDI KASUS 1 (ORANYE) -->
+                <section class="space-y-6">
+                    <div class="bg-amber-900/30 border border-amber-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-400/50"><span class="material-symbols-outlined text-amber-400">folder_open</span></div>
+                        <h3 class="font-headline-md text-amber-200 font-bold">STUDI KASUS 1: Bencana Manajemen Berkas di Laboratorium DKV</h3>
+                    </div>
+                    <div class="bg-orange-900/20 border border-orange-500/40 rounded-xl p-6 border-l-4 border-l-orange-500">
+                        <h4 class="font-label-md text-orange-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-orange-100 text-sm leading-relaxed">Kelompok Anda sedang mengerjakan proyek desain majalah sekolah. Karena dikerjakan bergantian, fail gambar dan aset desain disimpan secara acak di layar Desktop komputer lab tanpa di dalam folder. Nama failnya pun membingungkan, seperti "desain_fix.jpg", "desain_fix_banget.jpg", dan "untitled_1.psd". Saat tiba waktunya dicetak, tim Anda kebingungan mencari fail mana yang paling baru dan akhirnya salah mencetak versi yang lama.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-amber-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-amber-900/50 border-b border-amber-500/30"><th class="p-4 font-bold text-amber-200 w-12 text-center">No.</th><th class="p-4 font-bold text-amber-200 w-2/5 border-l border-amber-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-amber-200 w-auto border-l border-amber-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-amber-900/50">
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">1.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Apa yang menyebabkan terjadinya kebingungan fatal saat tahap akhir proyek tersebut?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">2.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Rancanglah sebuah aturan baku Standar Penamaan Berkas yang akan kelompok Anda gunakan agar kesalahan ini tidak terulang! (Berikan contoh formatnya).</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">3.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Bagaimana seharusnya tim Anda mengatur struktur folder proyek di dalam komputer? (Sebutkan pembagian folder yang ideal).</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">4.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Seberapa penting pengelompokan lapisan (layer grouping) di dalam perangkat lunak desain jika proyek ini diserahkan kepada tim lain?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- STUDI KASUS 2 (HIJAU) -->
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-emerald-900/30 border border-emerald-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-400/50"><span class="material-symbols-outlined text-emerald-400">healing</span></div>
+                        <h3 class="font-headline-md text-emerald-200 font-bold">STUDI KASUS 2: Pelanggaran K3LH (Kesehatan dan Keselamatan Kerja)</h3>
+                    </div>
+                    <div class="bg-emerald-900/20 border border-emerald-500/40 rounded-xl p-6 border-l-4 border-l-emerald-500">
+                        <h4 class="font-label-md text-emerald-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-emerald-100 text-sm leading-relaxed">Menjelang Ujian Kompetensi Keahlian (UKK), seorang siswa mengejar target dengan mendesain di depan layar komputer selama 8 jam tanpa henti. Posisi duduknya membungkuk, jarak mata ke layar hanya 20 cm, dan ia sering mengeluh sakit leher, mata perih, serta kram pada pergelangan tangan.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-emerald-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-emerald-900/50 border-b border-emerald-500/30"><th class="p-4 font-bold text-emerald-200 w-12 text-center">No.</th><th class="p-4 font-bold text-emerald-200 w-2/5 border-l border-emerald-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-emerald-200 w-auto border-l border-emerald-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-emerald-900/50">
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">1.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Identifikasi minimal tiga pelanggaran postur kerja (ergonomi) yang dilakukan oleh siswa tersebut!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">2.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Apa risiko atau dampak penyakit jangka panjang jika kebiasaan kerja yang salah ini diteruskan?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">3.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Jelaskan bagaimana cara menerapkan Aturan 20-20-20 untuk mencegah kelelahan mata saat bekerja di depan monitor!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">4.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Bagaimana seharusnya Anda mengatur meja kerja (ketinggian kursi dan posisi monitor) yang sesuai dengan standar K3LH?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Nilai & Paraf -->
+                <div class="pt-8 border-t border-outline-variant mt-6 flex justify-between items-end">
+                    <button class="bg-blue-600 hover:bg-blue-500 text-white font-label-md px-8 py-3 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                        <span class="material-symbols-outlined">save</span> Simpan Pekerjaan
+                    </button>
+                    <div class="text-center border-t-2 border-outline-variant pt-4 w-48">
+                        <p class="font-label-md text-gray-400 mb-12">Paraf Guru Mata Pelajaran:</p>
+                        <p class="font-bold text-white"> Agus Susanto, S.Kom. </p>
+                        <p class="text-green-400 font-bold mt-2 text-lg border border-green-500/50 rounded-lg py-1 bg-green-900/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Nilai: .............</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ============================================== -->
+        <!-- LKPD 4 -->
+        <!-- ============================================== -->
+        <article id="lkpd-4" class="lkpd-content bg-surface-container rounded-xl border border-outline-variant shadow-lg overflow-hidden relative">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="p-6 md:p-md flex flex-col gap-xl">
+                <header class="text-center space-y-2 pb-6 border-b border-outline-variant/50">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-blue-400 font-bold tracking-tight drop-shadow-md">LEMBAR KERJA PESERTA DIDIK (LKPD 4)</h2>
+                    <p class="text-gray-300 text-body-lg">Materi: Operasional Perangkat Lunak DKV — Kelas XI SMK</p>
+                </header>
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-blue-900/10 p-6 rounded-xl border border-blue-500/20">
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelompok / Anggota:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2 lg:col-span-2"><label class="block font-label-md text-blue-200">Nama Anggota Kelompok:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelas / Jurusan:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                </section>
+                
+                <section class="space-y-6">
+                    <div class="bg-amber-900/30 border border-amber-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-400/50"><span class="material-symbols-outlined text-amber-400">broken_image</span></div>
+                        <h3 class="font-headline-md text-amber-200 font-bold">STUDI KASUS 1: Kesalahan Pemilihan Tipe Grafis (Baliho Pecah)</h3>
+                    </div>
+                    <div class="bg-orange-900/20 border border-orange-500/40 rounded-xl p-6 border-l-4 border-l-orange-500">
+                        <h4 class="font-label-md text-orange-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-orange-100 text-sm leading-relaxed">Sebuah instansi memesan desain baliho berukuran raksasa (4 x 6 meter). Desainer pemula di tim Anda mengeksekusi logo dan tata letak tersebut menggunakan perangkat lunak pengolah foto (berbasis bitmap/pixel). Ketika baliho tersebut selesai dicetak dan dipasang di jalan raya, gambar logonya terlihat sangat pecah, kotak-kotak (pixelated), dan kabur.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-amber-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-amber-900/50 border-b border-amber-500/30"><th class="p-4 font-bold text-amber-200 w-12 text-center">No.</th><th class="p-4 font-bold text-amber-200 w-2/5 border-l border-amber-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-amber-200 w-auto border-l border-amber-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-amber-900/50">
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">1.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Secara teknis, mengapa logo tersebut menjadi pecah (kotak-kotak) saat diperbesar ke ukuran 4 meter?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">2.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Perangkat lunak apa yang seharusnya digunakan oleh desainer tersebut untuk membuat logo dan tata letak teks ukuran besar? Berikan alasannya!</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">3.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Jelaskan perbedaan mendasar antara grafis berbasis Vektor dan grafis berbasis Bitmap!</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">4.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Dalam pengaturan ekspor fail untuk kebutuhan mesin cetak (Printing), format warna apa yang wajib dipilih? (RGB atau CMYK? Mengapa?)</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-emerald-900/30 border border-emerald-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-400/50"><span class="material-symbols-outlined text-emerald-400">devices</span></div>
+                        <h3 class="font-headline-md text-emerald-200 font-bold">STUDI KASUS 2: Merancang UI "Food Dika" dengan Alat yang Salah</h3>
+                    </div>
+                    <div class="bg-emerald-900/20 border border-emerald-500/40 rounded-xl p-6 border-l-4 border-l-emerald-500">
+                        <h4 class="font-label-md text-emerald-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-emerald-100 text-sm leading-relaxed">Tim Anda mendapat tugas merancang desain aplikasi "Food Dika". Alih-alih menggunakan perangkat lunak pembuat prototipe (prototyping tool), salah satu anggota tim bersikeras membuat seluruh halaman aplikasi menggunakan software pembuat logo (vektor biasa) karena ia merasa lebih familier. Akibatnya, saat dipresentasikan, desain tersebut hanya berupa gambar mati tanpa bisa diklik.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-emerald-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-emerald-900/50 border-b border-emerald-500/30"><th class="p-4 font-bold text-emerald-200 w-12 text-center">No.</th><th class="p-4 font-bold text-emerald-200 w-2/5 border-l border-emerald-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-emerald-200 w-auto border-l border-emerald-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-emerald-900/50">
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">1.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Apa kerugian terbesar membuat desain antarmuka aplikasi (UI/UX) menggunakan perangkat lunak vektor/cetak konvensional?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">2.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Sebutkan salah satu perangkat lunak UI/UX standar industri yang tepat (misalnya Figma) dan jelaskan dua keunggulan utamanya!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">3.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Dalam presentasi desain aplikasi, mengapa fitur prototipe interaktif (desain yang bisa diklik dan berpindah halaman) sangat dibutuhkan oleh klien?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">4.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Bagaimana cara desainer menyerahkan hasil kerja UI (hand-off) ini agar kode warna dan ukuran dapat dibaca dengan mudah oleh Programmer?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Nilai & Paraf -->
+                <div class="pt-8 border-t border-outline-variant mt-6 flex justify-between items-end">
+                    <button class="bg-blue-600 hover:bg-blue-500 text-white font-label-md px-8 py-3 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                        <span class="material-symbols-outlined">save</span> Simpan Pekerjaan
+                    </button>
+                    <div class="text-center border-t-2 border-outline-variant pt-4 w-48">
+                        <p class="font-label-md text-gray-400 mb-12">Paraf Guru Mata Pelajaran:</p>
+                        <p class="font-bold text-white"> Agus Susanto, S.Kom. </p>
+                        <p class="text-green-400 font-bold mt-2 text-lg border border-green-500/50 rounded-lg py-1 bg-green-900/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Nilai: .............</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ============================================== -->
+        <!-- LKPD 5 -->
+        <!-- ============================================== -->
+        <article id="lkpd-5" class="lkpd-content bg-surface-container rounded-xl border border-outline-variant shadow-lg overflow-hidden relative">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="p-6 md:p-md flex flex-col gap-xl">
+                <header class="text-center space-y-2 pb-6 border-b border-outline-variant/50">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-blue-400 font-bold tracking-tight drop-shadow-md">LEMBAR KERJA PESERTA DIDIK (LKPD 5)</h2>
+                    <p class="text-gray-300 text-body-lg">Materi: Memahami & Mengeksekusi Design Brief — Kelas XI SMK</p>
+                </header>
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-blue-900/10 p-6 rounded-xl border border-blue-500/20">
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelompok / Anggota:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2 lg:col-span-2"><label class="block font-label-md text-blue-200">Nama Anggota Kelompok:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelas / Jurusan:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                </section>
+                
+                <section class="space-y-6">
+                    <div class="bg-amber-900/30 border border-amber-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-400/50"><span class="material-symbols-outlined text-amber-400">chat_error</span></div>
+                        <h3 class="font-headline-md text-amber-200 font-bold">STUDI KASUS 1: Brief Klien yang Ambigu (Tidak Jelas)</h3>
+                    </div>
+                    <div class="bg-orange-900/20 border border-orange-500/40 rounded-xl p-6 border-l-4 border-l-orange-500">
+                        <h4 class="font-label-md text-orange-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-orange-100 text-sm leading-relaxed">Anda menerima pesan singkat dari seorang klien: "Halo, tolong buatkan logo untuk kafe baru saya. Namanya 'Kopi Senja'. Saya ingin desainnya terlihat estetik, kekinian, dan tolong selesaikan secepatnya ya." Tidak ada dokumen tertulis atau penjelasan lebih lanjut.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-amber-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-amber-900/50 border-b border-amber-500/30"><th class="p-4 font-bold text-amber-200 w-12 text-center">No.</th><th class="p-4 font-bold text-amber-200 w-2/5 border-l border-amber-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-amber-200 w-auto border-l border-amber-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-amber-900/50">
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">1.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Berdasarkan standar Design Brief, informasi krusial apa saja yang hilang atau tidak disebutkan oleh klien dalam pesan singkat tersebut? (Sebutkan minimal 3).</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">2.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Kata "estetik dan kekinian" sangat bersifat subjektif. Apa risiko terburuk bagi desainer jika langsung bekerja hanya bermodalkan kata tersebut?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">3.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Susunlah 3 pertanyaan klarifikasi yang akan Anda ajukan kepada klien tersebut untuk menggali informasi detail audiens dan preferensinya!</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">4.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Mengapa sebuah proyek desain wajib memiliki kesepakatan tertulis tenggat waktu (deadline) dan ruang lingkup secara pasti di awal?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-emerald-900/30 border border-emerald-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-400/50"><span class="material-symbols-outlined text-emerald-400">insights</span></div>
+                        <h3 class="font-headline-md text-emerald-200 font-bold">STUDI KASUS 2: Menerjemahkan Brief Menjadi Strategi Visual</h3>
+                    </div>
+                    <div class="bg-emerald-900/20 border border-emerald-500/40 rounded-xl p-6 border-l-4 border-l-emerald-500">
+                        <h4 class="font-label-md text-emerald-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-emerald-100 text-sm leading-relaxed">Brief Klien: "Kami adalah perusahaan sepatu olahraga ekstrem (seperti skateboard dan BMX). Kami butuh desain poster untuk kompetisi nasional. Target audiens kami adalah remaja pria pemberontak usia 15-20 tahun. Desain harus memancarkan energi, kebebasan, dan sedikit kesan liar."</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-emerald-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-emerald-900/50 border-b border-emerald-500/30"><th class="p-4 font-bold text-emerald-200 w-12 text-center">No.</th><th class="p-4 font-bold text-emerald-200 w-2/5 border-l border-emerald-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-emerald-200 w-auto border-l border-emerald-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-emerald-900/50">
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">1.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Dari deskripsi klien, sebutkan 3 kata kunci utama (keyword) yang akan menjadi pedoman Anda dalam merancang visual!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">2.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Tentukan skema warna (palet warna) yang paling tepat untuk mewakili kesan "energi dan pemberontak". Jelaskan alasan logisnya!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">3.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Gaya tipografi (jenis huruf) seperti apa yang akan Anda gunakan pada judul poster (Headline)? (Misal: Ramping, tebal, gaya coretan, dll).</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">4.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Bagaimana Anda akan menerapkan prinsip Emphasis (penekanan) pada tata letak poster tersebut agar pesannya langsung tertangkap oleh target audiens?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Nilai & Paraf -->
+                <div class="pt-8 border-t border-outline-variant mt-6 flex justify-between items-end">
+                    <button class="bg-blue-600 hover:bg-blue-500 text-white font-label-md px-8 py-3 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                        <span class="material-symbols-outlined">save</span> Simpan Pekerjaan
+                    </button>
+                    <div class="text-center border-t-2 border-outline-variant pt-4 w-48">
+                        <p class="font-label-md text-gray-400 mb-12">Paraf Guru Mata Pelajaran:</p>
+                        <p class="font-bold text-white"> Agus Susanto, S.Kom. </p>
+                        <p class="text-green-400 font-bold mt-2 text-lg border border-green-500/50 rounded-lg py-1 bg-green-900/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Nilai: .............</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ============================================== -->
+        <!-- LKPD 6 -->
+        <!-- ============================================== -->
+        <article id="lkpd-6" class="lkpd-content bg-surface-container rounded-xl border border-outline-variant shadow-lg overflow-hidden relative">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="p-6 md:p-md flex flex-col gap-xl">
+                <header class="text-center space-y-2 pb-6 border-b border-outline-variant/50">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-blue-400 font-bold tracking-tight drop-shadow-md">LEMBAR KERJA PESERTA DIDIK (LKPD 6)</h2>
+                    <p class="text-gray-300 text-body-lg">Materi: Penerapan Rancangan Visual dalam Proyek — Kelas XI/XII SMK</p>
+                </header>
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-blue-900/10 p-6 rounded-xl border border-blue-500/20">
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelompok / Anggota:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2 lg:col-span-2"><label class="block font-label-md text-blue-200">Nama Anggota Kelompok:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelas / Jurusan:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                </section>
+                
+                <section class="space-y-6">
+                    <div class="bg-amber-900/30 border border-amber-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-400/50"><span class="material-symbols-outlined text-amber-400">movie</span></div>
+                        <h3 class="font-headline-md text-amber-200 font-bold">STUDI KASUS 1: Kolaborasi Proyek Video Promosi Sekolah</h3>
+                    </div>
+                    <div class="bg-orange-900/20 border border-orange-500/40 rounded-xl p-6 border-l-4 border-l-orange-500">
+                        <h4 class="font-label-md text-orange-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-orange-100 text-sm leading-relaxed">Kelompok Anda mendapat tugas dari pihak sekolah untuk memproduksi video promosi SMK PGRI 2 Kota Jambi. Dokumen brief sudah disepakati, dan sekarang saatnya tim Anda menerapkan gagasan abstrak tersebut ke dalam langkah teknis yang terukur secara kolaboratif.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-amber-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-amber-900/50 border-b border-amber-500/30"><th class="p-4 font-bold text-amber-200 w-12 text-center">No.</th><th class="p-4 font-bold text-amber-200 w-2/5 border-l border-amber-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-amber-200 w-auto border-l border-amber-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-amber-900/50">
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">1.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Langkah teknis apa yang harus dilakukan tim Anda setelah brief dipahami, tetapi sebelum mulai menyalakan kamera dan melakukan shooting?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">2.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Jika kelompok Anda terdiri dari 4 orang, rumuskan pembagian peran tugas (job description) yang spesifik dan adil untuk setiap anggota!</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">3.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Bagaimana cara menerjemahkan narasi teks promosi sekolah menjadi panduan pengambilan gambar? (Alat kerja apa yang digunakan?)</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">4.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Apa tindakan tim jika saat proses shooting terjadi kendala cuaca (misal: hujan lebat) yang menghambat pengambilan visual gedung sekolah?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-emerald-900/30 border border-emerald-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-400/50"><span class="material-symbols-outlined text-emerald-400">rate_review</span></div>
+                        <h3 class="font-headline-md text-emerald-200 font-bold">STUDI KASUS 2: Menghadapi Revisi Visual</h3>
+                    </div>
+                    <div class="bg-emerald-900/20 border border-emerald-500/40 rounded-xl p-6 border-l-4 border-l-emerald-500">
+                        <h4 class="font-label-md text-emerald-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-emerald-100 text-sm leading-relaxed">Tim Anda sudah merancang desain kemasan produk sesuai brief. Namun, saat dipresentasikan, klien meminta revisi: "Saya suka warna dan gambarnya, tapi tolong teks nama produknya diperbesar 3 kali lipat agar terlihat mencolok dari jarak jauh." Jika dituruti persis seperti itu, komposisi desain (balance) akan rusak total.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-emerald-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-emerald-900/50 border-b border-emerald-500/30"><th class="p-4 font-bold text-emerald-200 w-12 text-center">No.</th><th class="p-4 font-bold text-emerald-200 w-2/5 border-l border-emerald-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-emerald-200 w-auto border-l border-emerald-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-emerald-900/50">
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">1.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Analisis masalah! Mengapa memperbesar teks hingga 3 kali lipat akan merusak prinsip tata letak dan white space pada desain Anda?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">2.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Pahami "maksud tersembunyi" klien. Sebenarnya, apa tujuan akhir klien menyuruh Anda memperbesar teks tersebut?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">3.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Temukan solusi alternatif (win-win solution) agar teks produk lebih mencolok (sesuai tujuan klien) tanpa harus membesarkan ukurannya secara ekstrem!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">4.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Bagaimana cara kelompok Anda mengomunikasikan penolakan secara halus dan profesional kepada klien dengan memberikan argumen alternatif tersebut?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Nilai & Paraf -->
+                <div class="pt-8 border-t border-outline-variant mt-6 flex justify-between items-end">
+                    <button class="bg-blue-600 hover:bg-blue-500 text-white font-label-md px-8 py-3 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                        <span class="material-symbols-outlined">save</span> Simpan Pekerjaan
+                    </button>
+                    <div class="text-center border-t-2 border-outline-variant pt-4 w-48">
+                        <p class="font-label-md text-gray-400 mb-12">Paraf Guru Mata Pelajaran:</p>
+                        <p class="font-bold text-white"> Agus Susanto, S.Kom. </p>
+                        <p class="text-green-400 font-bold mt-2 text-lg border border-green-500/50 rounded-lg py-1 bg-green-900/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Nilai: .............</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ============================================== -->
+        <!-- LKPD 7 -->
+        <!-- ============================================== -->
+        <article id="lkpd-7" class="lkpd-content bg-surface-container rounded-xl border border-outline-variant shadow-lg overflow-hidden relative">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="p-6 md:p-md flex flex-col gap-xl">
+                <header class="text-center space-y-2 pb-6 border-b border-outline-variant/50">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-blue-400 font-bold tracking-tight drop-shadow-md">LEMBAR KERJA PESERTA DIDIK (LKPD 7)</h2>
+                    <p class="text-gray-300 text-body-lg">Materi: Tahapan & Metode Perancangan Sistematis — Kelas XII SMK</p>
+                </header>
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-blue-900/10 p-6 rounded-xl border border-blue-500/20">
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelompok / Anggota:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2 lg:col-span-2"><label class="block font-label-md text-blue-200">Nama Anggota Kelompok:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelas / Jurusan:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                </section>
+                
+                <section class="space-y-6">
+                    <div class="bg-amber-900/30 border border-amber-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-400/50"><span class="material-symbols-outlined text-amber-400">diversity_3</span></div>
+                        <h3 class="font-headline-md text-amber-200 font-bold">STUDI KASUS 1: Pendekatan Design Thinking pada Masalah Sosial</h3>
+                    </div>
+                    <div class="bg-orange-900/20 border border-orange-500/40 rounded-xl p-6 border-l-4 border-l-orange-500">
+                        <h4 class="font-label-md text-orange-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-orange-100 text-sm leading-relaxed">Siswa jurusan tata boga sering membuang sisa bahan makanan ke saluran air, menyebabkan wastafel tersumbat. Alih-alih hanya membuat poster teks biasa bertuliskan "Dilarang Membuang Sampah", Anda diminta merancang kampanye visual sistematis untuk mengubah kebiasaan tersebut menggunakan Design Thinking.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-amber-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-amber-900/50 border-b border-amber-500/30"><th class="p-4 font-bold text-amber-200 w-12 text-center">No.</th><th class="p-4 font-bold text-amber-200 w-2/5 border-l border-amber-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-amber-200 w-auto border-l border-amber-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-amber-900/50">
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">1.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Fase Empati: Cari tahu! Apa kira-kira alasan logis atau hambatan fisik yang membuat siswa lebih memilih membuang sisa makanan ke wastafel daripada ke tempat sampah?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">2.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Fase Definisi: Rumuskan inti masalahnya dalam satu kalimat singkat yang berfokus pada kebutuhan pengguna (siswa).</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">3.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Fase Ideasi (Brainstorming): Tuliskan minimal 3 gagasan karya visual yang out-of-the-box (tidak biasa) untuk menegur pengguna wastafel secara halus namun efektif!</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">4.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Fase Purwarupa (Prototyping): Pilih satu ide terbaik dari poin nomor 3, dan jelaskan secara singkat bagaimana bentuk kasar desain/kampanye tersebut akan diuji coba di area wastafel!</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-emerald-900/30 border border-emerald-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-400/50"><span class="material-symbols-outlined text-emerald-400">science</span></div>
+                        <h3 class="font-headline-md text-emerald-200 font-bold">STUDI KASUS 2: Kegagalan Eksperimen Visual</h3>
+                    </div>
+                    <div class="bg-emerald-900/20 border border-emerald-500/40 rounded-xl p-6 border-l-4 border-l-emerald-500">
+                        <h4 class="font-label-md text-emerald-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-emerald-100 text-sm leading-relaxed">Ide kampanye stiker di wastafel (dari studi kasus 1) telah dicetak dan dipasang. Namun, setelah diuji coba selama satu minggu, wastafel ternyata tetap tersumbat dan stiker visual tersebut rusak karena basah tersiram air.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-emerald-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-emerald-900/50 border-b border-emerald-500/30"><th class="p-4 font-bold text-emerald-200 w-12 text-center">No.</th><th class="p-4 font-bold text-emerald-200 w-2/5 border-l border-emerald-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-emerald-200 w-auto border-l border-emerald-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-emerald-900/50">
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">1.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Berdasarkan metode perancangan sistematis, tindakan apa yang harus dilakukan desainer jika hasil pengujian/ testing berakhir gagal?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">2.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Analisis letak kesalahan pemilihan media fisik pada stiker wastafel tersebut. Apa solusi material cetak yang lebih tepat?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">3.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Apakah kegagalan pada purwarupa pertama (first prototype) dianggap sebagai sesuatu yang buruk dalam prinsip Design Thinking? Jelaskan!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">4.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Susun rencana iterasi (perbaikan) untuk versi kedua dari desain kampanye visual ini agar tidak mengulang kesalahan yang sama!</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Nilai & Paraf -->
+                <div class="pt-8 border-t border-outline-variant mt-6 flex justify-between items-end">
+                    <button class="bg-blue-600 hover:bg-blue-500 text-white font-label-md px-8 py-3 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                        <span class="material-symbols-outlined">save</span> Simpan Pekerjaan
+                    </button>
+                    <div class="text-center border-t-2 border-outline-variant pt-4 w-48">
+                        <p class="font-label-md text-gray-400 mb-12">Paraf Guru Mata Pelajaran:</p>
+                        <p class="font-bold text-white"> Agus Susanto, S.Kom. </p>
+                        <p class="text-green-400 font-bold mt-2 text-lg border border-green-500/50 rounded-lg py-1 bg-green-900/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Nilai: .............</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ============================================== -->
+        <!-- LKPD 8 -->
+        <!-- ============================================== -->
+        <article id="lkpd-8" class="lkpd-content bg-surface-container rounded-xl border border-outline-variant shadow-lg overflow-hidden relative">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="p-6 md:p-md flex flex-col gap-xl">
+                <header class="text-center space-y-2 pb-6 border-b border-outline-variant/50">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-blue-400 font-bold tracking-tight drop-shadow-md">LEMBAR KERJA PESERTA DIDIK (LKPD 8)</h2>
+                    <p class="text-gray-300 text-body-lg">Materi: Pengelolaan Proses Produksi Desain — Kelas XII SMK</p>
+                </header>
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-blue-900/10 p-6 rounded-xl border border-blue-500/20">
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelompok / Anggota:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2 lg:col-span-2"><label class="block font-label-md text-blue-200">Nama Anggota Kelompok:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                    <div class="space-y-2"><label class="block font-label-md text-blue-200">Kelas / Jurusan:</label><input class="w-full rounded-lg px-4 py-2" type="text"/></div>
+                </section>
+                
+                <section class="space-y-6">
+                    <div class="bg-amber-900/30 border border-amber-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-400/50"><span class="material-symbols-outlined text-amber-400">schedule</span></div>
+                        <h3 class="font-headline-md text-amber-200 font-bold">STUDI KASUS 1: Manajemen Tenggat Waktu (Proyek Ngaret)</h3>
+                    </div>
+                    <div class="bg-orange-900/20 border border-orange-500/40 rounded-xl p-6 border-l-4 border-l-orange-500">
+                        <h4 class="font-label-md text-orange-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-orange-100 text-sm leading-relaxed">Kelompok Anda mendapat proyek pembuatan majalah digital untuk Ujian Akhir dengan waktu 4 minggu. Karena terlalu asyik mencari ide dan sketsa di tahap Pra-Produksi (menghabiskan waktu 3 minggu), tim Anda kini hanya memiliki sisa waktu 1 minggu untuk melakukan layouting (Produksi) dan pengecekan (Pasca-Produksi). Tim mulai panik.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-amber-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-amber-900/50 border-b border-amber-500/30"><th class="p-4 font-bold text-amber-200 w-12 text-center">No.</th><th class="p-4 font-bold text-amber-200 w-2/5 border-l border-amber-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-amber-200 w-auto border-l border-amber-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-amber-900/50">
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">1.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Apa kesalahan utama tim dalam mengelola jadwal (timeline) produksi sejak awal bulan?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">2.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Dengan sisa waktu 1 minggu, langkah manajemen krisis apa yang harus diambil agar desain majalah tetap selesai?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">3.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Jelaskan mengapa memberikan porsi waktu yang cukup dan tidak terburu-buru untuk tahap Pasca-Produksi sangatlah penting?</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-amber-900/20 transition-colors"><td class="p-4 text-center font-bold text-amber-100">4.</td><td class="p-4 text-amber-100 border-l border-amber-900/50">Rancang ulang pembagian persentase waktu ideal (dalam minggu) untuk Pra-Produksi, Produksi, dan Pasca-Produksi untuk proyek 4 minggu!</td><td class="p-4 border-l border-amber-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="space-y-6 pt-4 border-t border-outline-variant/30">
+                    <div class="bg-emerald-900/30 border border-emerald-500/40 rounded-lg p-4 flex items-center gap-3 shadow-sm">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-400/50"><span class="material-symbols-outlined text-emerald-400">inventory_2</span></div>
+                        <h3 class="font-headline-md text-emerald-200 font-bold">STUDI KASUS 2: Pengepakan Hasil Akhir (Packaging & Hand-off)</h3>
+                    </div>
+                    <div class="bg-emerald-900/20 border border-emerald-500/40 rounded-xl p-6 border-l-4 border-l-emerald-500">
+                        <h4 class="font-label-md text-emerald-400 flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-[18px]">auto_stories</span> 📝 Narasi Kasus:</h4>
+                        <p class="text-emerald-100 text-sm leading-relaxed">Sebuah proyek desain buku tahunan telah selesai dieksekusi 100%. Desainer langsung mengirimkan fail kerja berekstensi .indd (Adobe InDesign) ke komputer pihak percetakan melalui flashdisk. Saat dibuka oleh orang percetakan, tipe huruf (font) berubah acak-acakan dan semua foto siswanya hilang dari desain (blank).</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-emerald-500/30">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead><tr class="bg-emerald-900/50 border-b border-emerald-500/30"><th class="p-4 font-bold text-emerald-200 w-12 text-center">No.</th><th class="p-4 font-bold text-emerald-200 w-2/5 border-l border-emerald-500/30">Pertanyaan Analisis</th><th class="p-4 font-bold text-emerald-200 w-auto border-l border-emerald-500/30">Jawaban Hasil Diskusi Kelompok</th></tr></thead>
+                            <tbody class="divide-y divide-emerald-900/50">
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">1.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Secara teknis, apa yang menyebabkan fail huruf (font) dan foto hilang (missing links) saat dibuka di komputer percetakan?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">2.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Langkah apa yang wajib dilakukan pada tahapan Pasca-Produksi sebelum mengirimkan berkas proyek berformat terbuka (source file) ke komputer lain?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">3.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Jika pihak percetakan tidak memiliki perangkat lunak InDesign, format fail keluaran akhir (output) apa yang paling aman untuk dicetak massal?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                                <tr class="bg-black/20 hover:bg-emerald-900/20 transition-colors"><td class="p-4 text-center font-bold text-emerald-100">4.</td><td class="p-4 text-emerald-100 border-l border-emerald-900/50">Mengapa prosedur pencadangan data (backup) dari karya akhir sangat wajib dilakukan oleh studio desain?</td><td class="p-4 border-l border-emerald-900/50"><textarea class="w-full rounded-lg px-4 py-3" rows="3"></textarea></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Nilai & Paraf -->
+                <div class="pt-8 border-t border-outline-variant mt-6 flex justify-between items-end">
+                    <button class="bg-blue-600 hover:bg-blue-500 text-white font-label-md px-8 py-3 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                        <span class="material-symbols-outlined">save</span> Simpan Pekerjaan
+                    </button>
+                    <div class="text-center border-t-2 border-outline-variant pt-4 w-48">
+                        <p class="font-label-md text-gray-400 mb-12">Paraf Guru Mata Pelajaran:</p>
+                        <p class="font-bold text-white"> Agus Susanto, S.Kom. </p>
+                        <p class="text-green-400 font-bold mt-2 text-lg border border-green-500/50 rounded-lg py-1 bg-green-900/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Nilai: .............</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Script Ganti LKPD Tab -->
+    <script>
+        function switchLKPD(id, btnElement) {
+            // Sembunyikan semua konten
+            var contents = document.querySelectorAll('.lkpd-content');
+            contents.forEach(function(content) {
+                content.classList.remove('active');
+            });
+            
+            // Hapus kelas aktif dari semua tombol
+            var btns = document.querySelectorAll('#nav-tabs button');
+            btns.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            
+            // Tampilkan LKPD yang diklik
+            document.getElementById('lkpd-' + id).classList.add('active');
+            
+            // Jadikan tombol aktif
+            btnElement.classList.add('active');
+            
+            // Scroll sedikit ke atas agar nyaman dibaca
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

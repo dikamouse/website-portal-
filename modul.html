@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Ajar - DKV SMK PGRI 2 Kota Jambi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container-full">
+        
+        <!-- Header Utama -->
+        <div class="cal-header text-center">
+            <div class="hero-icon">
+                <img src="img/logosmk.png" alt="Logo">
+            </div>
+            <h1>Portal Pembelajaran Desain Komunikasi Visual</h1>
+            <h2 class="text-blue">SMK PGRI 2 Kota Jambi</h2>
+            <p class="author">Oleh: Agus Susanto, S.Kom.</p>
+        </div>
+
+        <!-- Tab Navigasi Modul -->
+        <div class="modul-tab-container">
+            <a href="index.html" class="tab-btn btn-home"><i class="fa-solid fa-house"></i> Home</a>
+            <button class="tab-btn active" onclick="openModul(1, this)">Modul 1</button>
+            <button class="tab-btn" onclick="openModul(2, this)">Modul 2</button>
+            <button class="tab-btn" onclick="openModul(3, this)">Modul 3</button>
+            <button class="tab-btn" onclick="openModul(4, this)">Modul 4</button>
+            <button class="tab-btn" onclick="openModul(5, this)">Modul 5</button>
+            <button class="tab-btn" onclick="openModul(6, this)">Modul 6</button>
+            <button class="tab-btn" onclick="openModul(7, this)">Modul 7</button>
+            <button class="tab-btn" onclick="openModul(8, this)">Modul 8</button>
+            <button class="tab-btn btn-print" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak / Simpan PDF</button>
+        </div>
+
+        <!-- AREA KONTEN MODUL -->
+        <div class="modul-wrapper">
+
+            <!-- ================= MODUL 1 ================= -->
+            <div id="modul-1" class="modul-content active">
+                <div class="modul-title-box" style="border-left: 8px solid #eab308;">
+                    <p style="color: #eab308; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px;">BATASAN BACAAN UNTUK:</p>
+                    <h2>MODUL AJAR 1: PRINSIP DASAR MERANCANG VISUAL</h2>
+                    <p>Desain Komunikasi Visual — Kelas 11 SMK (Fase F)</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="timeline-title">I. INFORMASI UMUM</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Identitas Modul</h4>
+                                <p><strong>Nama Penyusun:</strong> Agus Susanto, S.Kom.</p>
+                                <p><strong>Satuan Pendidikan:</strong> SMK PGRI 2 Kota Jambi</p>
+                                <p><strong>Tahun / Fase:</strong> 2026 / Fase F</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Target Pembelajaran</h4>
+                                <p><strong>Elemen:</strong> Prinsip Dasar Desain dan Komunikasi</p>
+                                <p><strong>Alokasi Waktu:</strong> 5 Jam Pelajaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="timeline-title">II. CAPAIAN & TUJUAN PEMBELAJARAN</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Capaian Pembelajaran (CP)</h4>
+                                <p>Mengaplikasikan prinsip-prinsip dalam merancang visual, di antaranya: unity, balance, composition, proportion, rhythm, emphasis, simplicity, clarity, dan space.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Tujuan Pembelajaran (TP)</h4>
+                                <p>Melalui Deep Learning, peserta didik mampu mengidentifikasi dan mengaplikasikan prinsip-prinsip dalam merancang visual (ATP 1.1) secara estetis dan komunikatif.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- TABEL DIMENSI PROFIL LULUSAN -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="timeline-title">III. DAFTAR 8 DIMENSI PROFIL LULUSAN (DPL)</h3>
+                        <div class="info-card full-width" style="padding: 0; overflow: hidden;">
+                            <table class="dpl-table">
+                                <thead>
+                                    <tr>
+                                        <th width="30%">Dimensi Profil Lulusan</th>
+                                        <th width="70%">Contoh Perilaku (Aktualisasi Praktik)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-hands-praying"></i> 1. Keimanan dan Ketakwaan</td>
+                                        <td>Mengawali dan mengakhiri kegiatan praktik di laboratorium komputer dengan berdoa. Selain itu, berperilaku jujur dengan tidak melakukan plagiasi atau menjiplak karya visual/desain milik orang lain, serta menghargai hak cipta intelektual.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-flag"></i> 2. Kewargaan</td>
+                                        <td>Merancang karya tugas (seperti poster atau video promosi) yang mengangkat nilai-nilai budaya lokal dan semangat kebangsaan. Peserta didik juga menunjukkan tanggung jawab sosial dengan menjaga kebersihan peralatan dan ruang kerja bersama setelah selesai praktik.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Penalaran Kritis</td>
+                                        <td>Tidak langsung mengeksekusi desain saat diberi tugas, melainkan membedah dan menganalisis design brief terlebih dahulu. Peserta didik mampu mengidentifikasi masalah utama dan merumuskan alasan logis mengapa tata letak (layout) atau warna tertentu paling efektif untuk audiens.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-lightbulb"></i> 4. Kreativitas</td>
+                                        <td>Menemukan cara inovatif dalam memecahkan kebuntuan ide, misalnya menciptakan varian komponen antarmuka (UI) yang lebih interaktif, atau bereksperimen dengan sudut pandang kamera (angle) yang tidak biasa saat membuat papan cerita (storyboard).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-users"></i> 5. Kolaborasi</td>
+                                        <td>Bekerja sama secara aktif dalam proyek tim. Misalnya, saat memproduksi aset visual, peserta didik mampu membagi peran dengan adil (ada yang fokus pada penyusunan naskah, desain grafis, hingga penyuntingan akhir) dan saling membantu teman yang mengalami kesulitan teknis.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-person-hiking"></i> 6. Kemandirian</td>
+                                        <td>Mampu menyusun jadwal kerja (timeline) secara mandiri agar proyek selesai tepat sebelum tenggat waktu (deadline). Peserta didik juga proaktif mencari solusi atau tutorial secara mandiri ketika menemui kendala teknis pada perangkat lunak, tanpa harus selalu menunggu instruksi guru.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-heart-pulse"></i> 7. Kesehatan</td>
+                                        <td>Menerapkan Prosedur Operasional Standar (POS) terkait K3LH, seperti menjaga postur duduk yang ergonomis di depan monitor, tidak begadang hingga kelelahan saat mengejar target tugas, dan rutin mengistirahatkan mata (aturan 20-20-20) saat menatap layar.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-comments"></i> 8. Komunikasi</td>
+                                        <td>Mampu mempresentasikan hasil karya akhir (purwarupa atau cetakan) di depan kelas dengan artikulasi yang jelas dan percaya diri. Peserta didik juga mampu menyampaikan argumentasi desainnya secara profesional serta merespons kritik dan masukan dari teman atau guru dengan santun.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="timeline-title">IV. PENDEKATAN PEMBELAJARAN MENDALAM (DEEP LEARNING)</h3>
+                        <div class="info-card full-width">
+                            <ul>
+                                <li><strong>Mindful Learning:</strong> Refleksi mengenai harmoni visual di sekitar kita (misalnya mengamati tata letak sebuah aplikasi).</li>
+                                <li><strong>Meaningful Learning:</strong> Membedah desain UI aplikasi (seperti "Food Dika") untuk menganalisis penerapan prinsip space, proportion, dan balance agar rapi dan fungsional.</li>
+                                <li><strong>Joyful Learning:</strong> Eksperimen menyusun komposisi visual bentuk geometris dasar secara interaktif.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="timeline-title">V. KEGIATAN PEMBELAJARAN</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th width="20%">TAHAPAN</th><th width="65%">AKTIVITAS DEEP LEARNING (Guru & Peserta Didik)</th><th width="15%">WAKTU</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">1. Pendahuluan (Mindful)</td>
+                                        <td>• Guru mengajak siswa fokus pada tata letak kelas atau sebuah objek desain.<br>• Apersepsi: "Apa yang membuat sebuah desain enak dipandang dan mudah dibaca?"</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">2. Kegiatan Inti (Meaningful & Joyful)</td>
+                                        <td>• Eksplorasi: Mengamati contoh karya desain antarmuka atau poster, lalu membedah prinsip unity dan emphasis.<br>• Praktik: Menyusun ulang komposisi elemen visual yang berantakan menjadi seimbang (balance).</td>
+                                        <td>195 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">3. Penutup (Refleksi)</td>
+                                        <td>• Kesimpulan pentingnya tata letak yang jelas (clarity) dan sederhana (simplicity).<br>• Refleksi: "Prinsip mana yang paling menantang untuk diterapkan?"</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="timeline-title">VI. ASESMEN PEMBELAJARAN</h3>
+                        <div class="info-card full-width">
+                            <p><strong>Formatif:</strong> Observasi ketepatan praktik menyusun komposisi visual.</p>
+                            <p><strong>Sumatif:</strong> Penugasan membuat satu karya layout desain menggunakan 9 prinsip dasar visual.</p>
+                            <div class="signature-box">
+                                <div class="sig-left">
+                                    <p>Mengetahui,<br>Kepala SMK PGRI 2 Kota Jambi</p><br><br><br>
+                                    <p><strong>Yakub Ishak, S.E.</strong></p>
+                                </div>
+                                <div class="sig-right">
+                                    <p>Jambi, Juli 2026<br>Guru Mata Pelajaran,</p><br><br><br>
+                                    <p><strong>Agus Susanto, S.Kom.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MODUL 2 ================= -->
+            <div id="modul-2" class="modul-content">
+                <div class="modul-title-box" style="border-left: 8px solid #eab308;">
+                    <p style="color: #eab308; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px;">BATASAN BACAAN UNTUK:</p>
+                    <h2>MODUL AJAR 2: KOMUNIKATOR, KOMUNIKAN & MEDIA KOMUNIKASI</h2>
+                    <p>Desain Komunikasi Visual — Kelas 11 SMK (Fase F)</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="timeline-title">I. INFORMASI UMUM</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Identitas Modul</h4>
+                                <p><strong>Nama Penyusun:</strong> Agus Susanto, S.Kom.</p>
+                                <p><strong>Satuan Pendidikan:</strong> SMK PGRI 2 Kota Jambi</p>
+                                <p><strong>Tahun / Fase:</strong> 2026 / Fase F</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Target Pembelajaran</h4>
+                                <p><strong>Elemen:</strong> Prinsip Dasar Desain dan Komunikasi</p>
+                                <p><strong>Alokasi Waktu:</strong> 5 Jam Pelajaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="timeline-title">II. CAPAIAN & TUJUAN PEMBELAJARAN</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Capaian Pembelajaran (CP)</h4>
+                                <p>Memahami dan menerapkan peran komunikator, komunikan dan media komunikasi dalam perancangan komunikasi visual.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Tujuan Pembelajaran (TP)</h4>
+                                <p>Siswa mampu memahami konsep komunikator, komunikan dan media komunikasi dalam perancangan komunikasi visual, dan penerapannya (ATP 1.2) secara tepat sasaran.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL DIMENSI PROFIL LULUSAN -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="timeline-title">III. DAFTAR 8 DIMENSI PROFIL LULUSAN (DPL)</h3>
+                        <div class="info-card full-width" style="padding: 0; overflow: hidden;">
+                            <table class="dpl-table">
+                                <thead>
+                                    <tr>
+                                        <th width="30%">Dimensi Profil Lulusan</th>
+                                        <th width="70%">Contoh Perilaku (Aktualisasi Praktik)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-hands-praying"></i> 1. Keimanan dan Ketakwaan</td>
+                                        <td>Mengawali dan mengakhiri kegiatan praktik di laboratorium komputer dengan berdoa. Selain itu, berperilaku jujur dengan tidak melakukan plagiasi atau menjiplak karya visual/desain milik orang lain, serta menghargai hak cipta intelektual.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-flag"></i> 2. Kewargaan</td>
+                                        <td>Merancang karya tugas (seperti poster atau video promosi) yang mengangkat nilai-nilai budaya lokal dan semangat kebangsaan. Peserta didik juga menunjukkan tanggung jawab sosial dengan menjaga kebersihan peralatan dan ruang kerja bersama setelah selesai praktik.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Penalaran Kritis</td>
+                                        <td>Tidak langsung mengeksekusi desain saat diberi tugas, melainkan membedah dan menganalisis design brief terlebih dahulu. Peserta didik mampu mengidentifikasi masalah utama dan merumuskan alasan logis mengapa tata letak (layout) atau warna tertentu paling efektif untuk audiens.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-lightbulb"></i> 4. Kreativitas</td>
+                                        <td>Menemukan cara inovatif dalam memecahkan kebuntuan ide, misalnya menciptakan varian komponen antarmuka (UI) yang lebih interaktif, atau bereksperimen dengan sudut pandang kamera (angle) yang tidak biasa saat membuat papan cerita (storyboard).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-users"></i> 5. Kolaborasi</td>
+                                        <td>Bekerja sama secara aktif dalam proyek tim. Misalnya, saat memproduksi aset visual, peserta didik mampu membagi peran dengan adil (ada yang fokus pada penyusunan naskah, desain grafis, hingga penyuntingan akhir) dan saling membantu teman yang mengalami kesulitan teknis.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-person-hiking"></i> 6. Kemandirian</td>
+                                        <td>Mampu menyusun jadwal kerja (timeline) secara mandiri agar proyek selesai tepat sebelum tenggat waktu (deadline). Peserta didik juga proaktif mencari solusi atau tutorial secara mandiri ketika menemui kendala teknis pada perangkat lunak, tanpa harus selalu menunggu instruksi guru.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-heart-pulse"></i> 7. Kesehatan</td>
+                                        <td>Menerapkan Prosedur Operasional Standar (POS) terkait K3LH, seperti menjaga postur duduk yang ergonomis di depan monitor, tidak begadang hingga kelelahan saat mengejar target tugas, dan rutin mengistirahatkan mata (aturan 20-20-20) saat menatap layar.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dpl-title"><i class="fa-solid fa-comments"></i> 8. Komunikasi</td>
+                                        <td>Mampu mempresentasikan hasil karya akhir (purwarupa atau cetakan) di depan kelas dengan artikulasi yang jelas dan percaya diri. Peserta didik juga mampu menyampaikan argumentasi desainnya secara profesional serta merespons kritik dan masukan dari teman atau guru dengan santun.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="timeline-title">IV. PENDEKATAN PEMBELAJARAN MENDALAM</h3>
+                        <div class="info-card full-width">
+                            <ul>
+                                <li><strong>Mindful Learning:</strong> Menyadari bahwa desain bukan sekadar gambar, melainkan jembatan pesan antara pengirim dan penerima.</li>
+                                <li><strong>Meaningful Learning:</strong> Menganalisis skenario proyek, seperti menentukan bahasa visual yang tepat untuk target audiens anak sekolah vs. profesional.</li>
+                                <li><strong>Joyful Learning:</strong> Bermain peran (Role-play) sebagai klien, desainer, dan audiens.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="timeline-title">V. KEGIATAN PEMBELAJARAN</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th width="20%">TAHAPAN</th><th width="65%">AKTIVITAS DEEP LEARNING (Guru & Peserta Didik)</th><th width="15%">WAKTU</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">1. Pendahuluan (Mindful)</td>
+                                        <td>• Apersepsi: "Pernahkah kalian melihat iklan yang salah sasaran?" Analisis singkat bersama siswa.</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">2. Kegiatan Inti (Meaningful & Joyful)</td>
+                                        <td>• Analisis: Mengidentifikasi siapa pengirim pesan (komunikator) dan penerima (komunikan) pada berbagai studi kasus.<br>• Diskusi Kelompok: Memilih media komunikasi cetak/digital yang paling efektif untuk kampanye yang ditentukan guru.</td>
+                                        <td>195 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">3. Penutup (Refleksi)</td>
+                                        <td>• Menyimpulkan hubungan segitiga komunikasi (pengirim, penerima, media).</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="timeline-title">VI. ASESMEN PEMBELAJARAN</h3>
+                        <div class="info-card full-width">
+                            <p><strong>Formatif:</strong> Observasi ketepatan menentukan target media.</p>
+                            <p><strong>Sumatif:</strong> Analisis studi kasus efektivitas media komunikasi.</p>
+                            <div class="signature-box">
+                                <div class="sig-left">
+                                    <p>Mengetahui,<br>Kepala SMK PGRI 2 Kota Jambi</p><br><br><br><p><strong>Yakub Ishak, S.E.</strong></p>
+                                </div>
+                                <div class="sig-right">
+                                    <p>Jambi, Juli 2026<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>Agus Susanto, S.Kom.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MODUL 3 ================= -->
+            <div id="modul-3" class="modul-content">
+                <div class="modul-title-box" style="border-left: 8px solid #eab308;">
+                    <p style="color: #eab308; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px;">BATASAN BACAAN UNTUK:</p>
+                    <h2>MODUL AJAR 3: PERSIAPAN KERJA & PROSEDUR OPERASIONAL STANDAR (POS)</h2>
+                    <p>Desain Komunikasi Visual — Kelas 11 SMK (Fase F)</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="timeline-title">I. INFORMASI UMUM</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Identitas Modul</h4>
+                                <p><strong>Nama Penyusun:</strong> Agus Susanto, S.Kom.</p>
+                                <p><strong>Satuan Pendidikan:</strong> SMK PGRI 2 Kota Jambi</p>
+                                <p><strong>Tahun / Fase:</strong> 2026 / Fase F</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Target Pembelajaran</h4>
+                                <p><strong>Elemen:</strong> Prinsip Dasar Desain dan Komunikasi</p>
+                                <p><strong>Alokasi Waktu:</strong> 5 Jam Pelajaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="timeline-title">II. CAPAIAN & TUJUAN PEMBELAJARAN</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Capaian Pembelajaran (CP)</h4>
+                                <p>Melakukan pembiasaan kerja sesuai Prosedur Operasional Standar (POS).</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Tujuan Pembelajaran (TP)</h4>
+                                <p>Siswa memahami penerapan pembiasaan kerja sesuai Prosedur Operasional Standar (POS) (ATP 1.3), termasuk manajemen file dan K3LH.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL DIMENSI PROFIL LULUSAN -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="timeline-title">III. DAFTAR 8 DIMENSI PROFIL LULUSAN (DPL)</h3>
+                        <div class="info-card full-width" style="padding: 0; overflow: hidden;">
+                            <table class="dpl-table">
+                                <thead>
+                                    <tr><th width="30%">Dimensi Profil Lulusan</th><th width="70%">Contoh Perilaku (Aktualisasi Praktik)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-hands-praying"></i> 1. Keimanan dan Ketakwaan</td><td>Mengawali dan mengakhiri kegiatan praktik di laboratorium komputer dengan berdoa. Selain itu, berperilaku jujur dengan tidak melakukan plagiasi atau menjiplak karya visual/desain milik orang lain, serta menghargai hak cipta intelektual.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-flag"></i> 2. Kewargaan</td><td>Merancang karya tugas (seperti poster atau video promosi) yang mengangkat nilai-nilai budaya lokal dan semangat kebangsaan. Peserta didik juga menunjukkan tanggung jawab sosial dengan menjaga kebersihan peralatan dan ruang kerja bersama setelah selesai praktik.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Penalaran Kritis</td><td>Tidak langsung mengeksekusi desain saat diberi tugas, melainkan membedah dan menganalisis design brief terlebih dahulu. Peserta didik mampu mengidentifikasi masalah utama dan merumuskan alasan logis mengapa tata letak (layout) atau warna tertentu paling efektif untuk audiens.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-lightbulb"></i> 4. Kreativitas</td><td>Menemukan cara inovatif dalam memecahkan kebuntuan ide, misalnya menciptakan varian komponen antarmuka (UI) yang lebih interaktif, atau bereksperimen dengan sudut pandang kamera (angle) yang tidak biasa saat membuat papan cerita (storyboard).</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-users"></i> 5. Kolaborasi</td><td>Bekerja sama secara aktif dalam proyek tim. Misalnya, saat memproduksi aset visual, peserta didik mampu membagi peran dengan adil (ada yang fokus pada penyusunan naskah, desain grafis, hingga penyuntingan akhir) dan saling membantu teman yang mengalami kesulitan teknis.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-person-hiking"></i> 6. Kemandirian</td><td>Mampu menyusun jadwal kerja (timeline) secara mandiri agar proyek selesai tepat sebelum tenggat waktu (deadline). Peserta didik juga proaktif mencari solusi atau tutorial secara mandiri ketika menemui kendala teknis pada perangkat lunak, tanpa harus selalu menunggu instruksi guru.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-heart-pulse"></i> 7. Kesehatan</td><td>Menerapkan Prosedur Operasional Standar (POS) terkait K3LH, seperti menjaga postur duduk yang ergonomis di depan monitor, tidak begadang hingga kelelahan saat mengejar target tugas, dan rutin mengistirahatkan mata (aturan 20-20-20) saat menatap layar.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-comments"></i> 8. Komunikasi</td><td>Mampu mempresentasikan hasil karya akhir (purwarupa atau cetakan) di depan kelas dengan artikulasi yang jelas dan percaya diri. Peserta didik juga mampu menyampaikan argumentasi desainnya secara profesional serta merespons kritik dan masukan dari teman atau guru dengan santun.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="timeline-title">IV. PENDEKATAN PEMBELAJARAN MENDALAM</h3>
+                        <div class="info-card full-width">
+                            <ul>
+                                <li><strong>Mindful Learning:</strong> Kesadaran bahwa keahlian persiapan (preparation) di awal adalah kunci kelancaran proses kerja di industri.</li>
+                                <li><strong>Meaningful Learning:</strong> Menyusun standar penamaan fail (file naming convention) dan pengorganisasian folder proyek.</li>
+                                <li><strong>Joyful Learning:</strong> Lomba kecepatan dan ketepatan merapikan struktur lapisan (layer) pada fail desain yang berantakan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="timeline-title">V. KEGIATAN PEMBELAJARAN</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th width="20%">TAHAPAN</th><th width="65%">AKTIVITAS DEEP LEARNING (Guru & Peserta Didik)</th><th width="15%">WAKTU</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">1. Pendahuluan (Mindful)</td>
+                                        <td>• Guru menekankan pentingnya persiapan matang sebelum mendesain. "Desain yang baik berawal dari ruang kerja (workspace) yang rapi."</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">2. Kegiatan Inti (Meaningful & Joyful)</td>
+                                        <td>• Simulasi K3LH: Mempraktikkan postur tubuh ergonomis saat menggunakan komputer.<br>• Praktik POS: Siswa berlatih manajemen berkas dan pengorganisasian perangkat kerja sesuai Prosedur Operasional Standar industri.</td>
+                                        <td>195 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">3. Penutup (Refleksi)</td>
+                                        <td>• Checklist refleksi: "Apakah posisi duduk dan penamaan fail saya sudah berstandar industri?"</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="timeline-title">VI. ASESMEN PEMBELAJARAN</h3>
+                        <div class="info-card full-width">
+                            <p><strong>Formatif:</strong> Observasi praktik manajemen file dan penerapan K3LH.</p>
+                            <p><strong>Sumatif:</strong> Penilaian pengorganisasian berkas dan workspace standar industri.</p>
+                            <div class="signature-box">
+                                <div class="sig-left">
+                                    <p>Mengetahui,<br>Kepala SMK PGRI 2 Kota Jambi</p><br><br><br><p><strong>Yakub Ishak, S.E.</strong></p>
+                                </div>
+                                <div class="sig-right">
+                                    <p>Jambi, Juli 2026<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>Agus Susanto, S.Kom.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MODUL 4 ================= -->
+            <div id="modul-4" class="modul-content">
+                <div class="modul-title-box" style="border-left: 8px solid #eab308;">
+                    <p style="color: #eab308; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px;">BATASAN BACAAN UNTUK:</p>
+                    <h2>MODUL AJAR 4: OPERASIONAL PERANGKAT LUNAK DKV</h2>
+                    <p>Desain Komunikasi Visual — Kelas 11 SMK (Fase F)</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="timeline-title">I. INFORMASI UMUM</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Identitas Modul</h4>
+                                <p><strong>Nama Penyusun:</strong> Agus Susanto, S.Kom.</p>
+                                <p><strong>Satuan Pendidikan:</strong> SMK PGRI 2 Kota Jambi</p>
+                                <p><strong>Tahun / Fase:</strong> 2026 / Fase F</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Target Pembelajaran</h4>
+                                <p><strong>Elemen:</strong> Perangkat Lunak Desain</p>
+                                <p><strong>Alokasi Waktu:</strong> 5 Jam Pelajaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="timeline-title">II. CAPAIAN & TUJUAN PEMBELAJARAN</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Capaian Pembelajaran (CP)</h4>
+                                <p>Mengoperasikan perangkat lunak yang dibutuhkan dalam lingkup Desain Komunikasi Visual.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Tujuan Pembelajaran (TP)</h4>
+                                <p>Siswa memahami jenis dan operasional perangkat lunak yang dibutuhkan dalam lingkup Desain Komunikasi Visual (ATP 2.1 & 2.2).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL DIMENSI PROFIL LULUSAN -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="timeline-title">III. DAFTAR 8 DIMENSI PROFIL LULUSAN (DPL)</h3>
+                        <div class="info-card full-width" style="padding: 0; overflow: hidden;">
+                            <table class="dpl-table">
+                                <thead>
+                                    <tr><th width="30%">Dimensi Profil Lulusan</th><th width="70%">Contoh Perilaku (Aktualisasi Praktik)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-hands-praying"></i> 1. Keimanan dan Ketakwaan</td><td>Mengawali dan mengakhiri kegiatan praktik di laboratorium komputer dengan berdoa. Selain itu, berperilaku jujur dengan tidak melakukan plagiasi atau menjiplak karya visual/desain milik orang lain, serta menghargai hak cipta intelektual.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-flag"></i> 2. Kewargaan</td><td>Merancang karya tugas (seperti poster atau video promosi) yang mengangkat nilai-nilai budaya lokal dan semangat kebangsaan. Peserta didik juga menunjukkan tanggung jawab sosial dengan menjaga kebersihan peralatan dan ruang kerja bersama setelah selesai praktik.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Penalaran Kritis</td><td>Tidak langsung mengeksekusi desain saat diberi tugas, melainkan membedah dan menganalisis design brief terlebih dahulu. Peserta didik mampu mengidentifikasi masalah utama dan merumuskan alasan logis mengapa tata letak (layout) atau warna tertentu paling efektif untuk audiens.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-lightbulb"></i> 4. Kreativitas</td><td>Menemukan cara inovatif dalam memecahkan kebuntuan ide, misalnya menciptakan varian komponen antarmuka (UI) yang lebih interaktif, atau bereksperimen dengan sudut pandang kamera (angle) yang tidak biasa saat membuat papan cerita (storyboard).</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-users"></i> 5. Kolaborasi</td><td>Bekerja sama secara aktif dalam proyek tim. Misalnya, saat memproduksi aset visual, peserta didik mampu membagi peran dengan adil (ada yang fokus pada penyusunan naskah, desain grafis, hingga penyuntingan akhir) dan saling membantu teman yang mengalami kesulitan teknis.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-person-hiking"></i> 6. Kemandirian</td><td>Mampu menyusun jadwal kerja (timeline) secara mandiri agar proyek selesai tepat sebelum tenggat waktu (deadline). Peserta didik juga proaktif mencari solusi atau tutorial secara mandiri ketika menemui kendala teknis pada perangkat lunak, tanpa harus selalu menunggu instruksi guru.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-heart-pulse"></i> 7. Kesehatan</td><td>Menerapkan Prosedur Operasional Standar (POS) terkait K3LH, seperti menjaga postur duduk yang ergonomis di depan monitor, tidak begadang hingga kelelahan saat mengejar target tugas, dan rutin mengistirahatkan mata (aturan 20-20-20) saat menatap layar.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-comments"></i> 8. Komunikasi</td><td>Mampu mempresentasikan hasil karya akhir (purwarupa atau cetakan) di depan kelas dengan artikulasi yang jelas dan percaya diri. Peserta didik juga mampu menyampaikan argumentasi desainnya secara profesional serta merespons kritik dan masukan dari teman atau guru dengan santun.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="timeline-title">IV. PENDEKATAN PEMBELAJARAN MENDALAM</h3>
+                        <div class="info-card full-width">
+                            <ul>
+                                <li><strong>Mindful Learning:</strong> Memahami fungsi spesifik tiap alat digital (tools).</li>
+                                <li><strong>Meaningful Learning:</strong> Menerapkan fungsi perangkat lunak (software) desain antarmuka seperti Figma untuk menyelesaikan masalah UI/UX secara kolaboratif.</li>
+                                <li><strong>Joyful Learning:</strong> Mempraktikkan pembuatan varian komponen tombol interaktif (interactive variants) dan transisi animasi dengan antusiasme.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="timeline-title">V. KEGIATAN PEMBELAJARAN</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th width="20%">TAHAPAN</th><th width="65%">AKTIVITAS DEEP LEARNING (Guru & Peserta Didik)</th><th width="15%">WAKTU</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">1. Pendahuluan (Mindful)</td>
+                                        <td>• Eksplorasi macam-macam perangkat lunak industri (vektor, video editing, UI/UX).</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">2. Kegiatan Inti (Meaningful & Joyful)</td>
+                                        <td>• Demonstrasi Guru: Mengenalkan alur kerja dasar (basic tools).<br>• Praktik Langsung: Siswa berlatih mengoperasikan perangkat lunak dengan membuat komponen desain sederhana beranimasi.</td>
+                                        <td>195 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">3. Penutup (Refleksi)</td>
+                                        <td>• Evaluasi kendala teknis saat mengoperasikan perangkat lunak.</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="timeline-title">VI. ASESMEN PEMBELAJARAN</h3>
+                        <div class="info-card full-width">
+                            <p><strong>Formatif:</strong> Observasi kemahiran penggunaan alat dasar (basic tools).</p>
+                            <p><strong>Sumatif:</strong> Praktik mandiri pembuatan desain antarmuka/komponen visual.</p>
+                            <div class="signature-box">
+                                <div class="sig-left">
+                                    <p>Mengetahui,<br>Kepala SMK PGRI 2 Kota Jambi</p><br><br><br><p><strong>Yakub Ishak, S.E.</strong></p>
+                                </div>
+                                <div class="sig-right">
+                                    <p>Jambi, Juli 2026<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>Agus Susanto, S.Kom.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MODUL 5 ================= -->
+            <div id="modul-5" class="modul-content">
+                <div class="modul-title-box" style="border-left: 8px solid #eab308;">
+                    <p style="color: #eab308; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px;">BATASAN BACAAN UNTUK:</p>
+                    <h2>MODUL AJAR 5: MEMAHAMI & MENGEKSEKUSI DESIGN BRIEF</h2>
+                    <p>Desain Komunikasi Visual — Kelas 11 SMK (Fase F)</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="timeline-title">I. INFORMASI UMUM</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Identitas Modul</h4>
+                                <p><strong>Nama Penyusun:</strong> Agus Susanto, S.Kom.</p>
+                                <p><strong>Satuan Pendidikan:</strong> SMK PGRI 2 Kota Jambi</p>
+                                <p><strong>Tahun / Fase:</strong> 2026 / Fase F</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Target Pembelajaran</h4>
+                                <p><strong>Elemen:</strong> Menerapkan Design Brief</p>
+                                <p><strong>Alokasi Waktu:</strong> 5 Jam Pelajaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="timeline-title">II. CAPAIAN & TUJUAN PEMBELAJARAN</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Capaian Pembelajaran (CP)</h4>
+                                <p>Menerima, membaca, memahami, dan melaksanakan perintah melalui panduan tertulis (brief).</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Tujuan Pembelajaran (TP)</h4>
+                                <p>Siswa memahami konsep brief (ATP 3.1) dan melaksanakan perintah secara tepat dalam suatu proyek desain yang diberikan pemberi tugas (ATP 3.2).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL DIMENSI PROFIL LULUSAN -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="timeline-title">III. DAFTAR 8 DIMENSI PROFIL LULUSAN (DPL)</h3>
+                        <div class="info-card full-width" style="padding: 0; overflow: hidden;">
+                            <table class="dpl-table">
+                                <thead>
+                                    <tr><th width="30%">Dimensi Profil Lulusan</th><th width="70%">Contoh Perilaku (Aktualisasi Praktik)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-hands-praying"></i> 1. Keimanan dan Ketakwaan</td><td>Mengawali dan mengakhiri kegiatan praktik di laboratorium komputer dengan berdoa. Selain itu, berperilaku jujur dengan tidak melakukan plagiasi atau menjiplak karya visual/desain milik orang lain, serta menghargai hak cipta intelektual.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-flag"></i> 2. Kewargaan</td><td>Merancang karya tugas (seperti poster atau video promosi) yang mengangkat nilai-nilai budaya lokal dan semangat kebangsaan. Peserta didik juga menunjukkan tanggung jawab sosial dengan menjaga kebersihan peralatan dan ruang kerja bersama setelah selesai praktik.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Penalaran Kritis</td><td>Tidak langsung mengeksekusi desain saat diberi tugas, melainkan membedah dan menganalisis design brief terlebih dahulu. Peserta didik mampu mengidentifikasi masalah utama dan merumuskan alasan logis mengapa tata letak (layout) atau warna tertentu paling efektif untuk audiens.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-lightbulb"></i> 4. Kreativitas</td><td>Menemukan cara inovatif dalam memecahkan kebuntuan ide, misalnya menciptakan varian komponen antarmuka (UI) yang lebih interaktif, atau bereksperimen dengan sudut pandang kamera (angle) yang tidak biasa saat membuat papan cerita (storyboard).</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-users"></i> 5. Kolaborasi</td><td>Bekerja sama secara aktif dalam proyek tim. Misalnya, saat memproduksi aset visual, peserta didik mampu membagi peran dengan adil (ada yang fokus pada penyusunan naskah, desain grafis, hingga penyuntingan akhir) dan saling membantu teman yang mengalami kesulitan teknis.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-person-hiking"></i> 6. Kemandirian</td><td>Mampu menyusun jadwal kerja (timeline) secara mandiri agar proyek selesai tepat sebelum tenggat waktu (deadline). Peserta didik juga proaktif mencari solusi atau tutorial secara mandiri ketika menemui kendala teknis pada perangkat lunak, tanpa harus selalu menunggu instruksi guru.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-heart-pulse"></i> 7. Kesehatan</td><td>Menerapkan Prosedur Operasional Standar (POS) terkait K3LH, seperti menjaga postur duduk yang ergonomis di depan monitor, tidak begadang hingga kelelahan saat mengejar target tugas, dan rutin mengistirahatkan mata (aturan 20-20-20) saat menatap layar.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-comments"></i> 8. Komunikasi</td><td>Mampu mempresentasikan hasil karya akhir (purwarupa atau cetakan) di depan kelas dengan artikulasi yang jelas dan percaya diri. Peserta didik juga mampu menyampaikan argumentasi desainnya secara profesional serta merespons kritik dan masukan dari teman atau guru dengan santun.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="timeline-title">IV. PENDEKATAN PEMBELAJARAN MENDALAM</h3>
+                        <div class="info-card full-width">
+                            <ul>
+                                <li><strong>Mindful Learning:</strong> Melatih kecermatan literasi membaca instruksi klien (objective, target audience, deadline).</li>
+                                <li><strong>Meaningful Learning:</strong> Menganalisis dokumen brief pembuatan desain materi cetak (Print Design) untuk melihat kelengkapannya.</li>
+                                <li><strong>Joyful Learning:</strong> Simulasi (Pitching) mengartikan brief klien fiktif ke dalam sketsa kasar.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="timeline-title">V. KEGIATAN PEMBELAJARAN</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th width="20%">TAHAPAN</th><th width="65%">AKTIVITAS DEEP LEARNING (Guru & Peserta Didik)</th><th width="15%">WAKTU</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">1. Pendahuluan (Mindful)</td>
+                                        <td>• Diskusi tentang miskomunikasi desainer-klien karena tidak cermat membaca panduan tertulis.</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">2. Kegiatan Inti (Meaningful & Joyful)</td>
+                                        <td>• Bedah Kasus: Menganalisis latar belakang proyek, ruang lingkup, media, dan tenggat waktu dari sebuah lembar Design Brief.<br>• Simulasi: Merumuskan garis besar visual berdasarkan brief tersebut secara berkelompok.</td>
+                                        <td>195 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">3. Penutup (Refleksi)</td>
+                                        <td>• Mempresentasikan interpretasi masing-masing kelompok terhadap dokumen klien.</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="timeline-title">VI. ASESMEN PEMBELAJARAN</h3>
+                        <div class="info-card full-width">
+                            <p><strong>Formatif:</strong> Observasi ketepatan pemahaman instruksi brief.</p>
+                            <p><strong>Sumatif:</strong> Dokumen perumusan ide (mind map/sketsa kasar) sesuai brief proyek.</p>
+                            <div class="signature-box">
+                                <div class="sig-left">
+                                    <p>Mengetahui,<br>Kepala SMK PGRI 2 Kota Jambi</p><br><br><br><p><strong>Yakub Ishak, S.E.</strong></p>
+                                </div>
+                                <div class="sig-right">
+                                    <p>Jambi, Juli 2026<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>Agus Susanto, S.Kom.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MODUL 6 ================= -->
+            <div id="modul-6" class="modul-content">
+                <div class="modul-title-box" style="border-left: 8px solid #eab308;">
+                    <p style="color: #eab308; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px;">BATASAN BACAAN UNTUK:</p>
+                    <h2>MODUL AJAR 6: PENERAPAN RANCANGAN VISUAL DALAM PROYEK</h2>
+                    <p>Desain Komunikasi Visual — Kelas 11/12 SMK (Fase F)</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="timeline-title">I. INFORMASI UMUM</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Identitas Modul</h4>
+                                <p><strong>Nama Penyusun:</strong> Agus Susanto, S.Kom.</p>
+                                <p><strong>Satuan Pendidikan:</strong> SMK PGRI 2 Kota Jambi</p>
+                                <p><strong>Tahun / Fase:</strong> 2026 / Fase F</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Target Pembelajaran</h4>
+                                <p><strong>Elemen:</strong> Menerapkan Design Brief & Proses Produksi Desain</p>
+                                <p><strong>Alokasi Waktu:</strong> 5 Jam Pelajaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="timeline-title">II. CAPAIAN & TUJUAN PEMBELAJARAN</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Capaian Pembelajaran (CP)</h4>
+                                <p>Merancang visual secara tepat dalam suatu proyek desain dan berkolaborasi dengan pihak terkait.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Tujuan Pembelajaran (TP)</h4>
+                                <p>Siswa memahami penerapan rancangan visual (ATP 3.3) dan proses produksi dari pra-produksi, produksi, hingga pasca-produksi (ATP 5.1).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL DIMENSI PROFIL LULUSAN -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="timeline-title">III. DAFTAR 8 DIMENSI PROFIL LULUSAN (DPL)</h3>
+                        <div class="info-card full-width" style="padding: 0; overflow: hidden;">
+                            <table class="dpl-table">
+                                <thead>
+                                    <tr><th width="30%">Dimensi Profil Lulusan</th><th width="70%">Contoh Perilaku (Aktualisasi Praktik)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-hands-praying"></i> 1. Keimanan dan Ketakwaan</td><td>Mengawali dan mengakhiri kegiatan praktik di laboratorium komputer dengan berdoa. Selain itu, berperilaku jujur dengan tidak melakukan plagiasi atau menjiplak karya visual/desain milik orang lain, serta menghargai hak cipta intelektual.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-flag"></i> 2. Kewargaan</td><td>Merancang karya tugas (seperti poster atau video promosi) yang mengangkat nilai-nilai budaya lokal dan semangat kebangsaan. Peserta didik juga menunjukkan tanggung jawab sosial dengan menjaga kebersihan peralatan dan ruang kerja bersama setelah selesai praktik.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Penalaran Kritis</td><td>Tidak langsung mengeksekusi desain saat diberi tugas, melainkan membedah dan menganalisis design brief terlebih dahulu. Peserta didik mampu mengidentifikasi masalah utama dan merumuskan alasan logis mengapa tata letak (layout) atau warna tertentu paling efektif untuk audiens.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-lightbulb"></i> 4. Kreativitas</td><td>Menemukan cara inovatif dalam memecahkan kebuntuan ide, misalnya menciptakan varian komponen antarmuka (UI) yang lebih interaktif, atau bereksperimen dengan sudut pandang kamera (angle) yang tidak biasa saat membuat papan cerita (storyboard).</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-users"></i> 5. Kolaborasi</td><td>Bekerja sama secara aktif dalam proyek tim. Misalnya, saat memproduksi aset visual, peserta didik mampu membagi peran dengan adil (ada yang fokus pada penyusunan naskah, desain grafis, hingga penyuntingan akhir) dan saling membantu teman yang mengalami kesulitan teknis.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-person-hiking"></i> 6. Kemandirian</td><td>Mampu menyusun jadwal kerja (timeline) secara mandiri agar proyek selesai tepat sebelum tenggat waktu (deadline). Peserta didik juga proaktif mencari solusi atau tutorial secara mandiri ketika menemui kendala teknis pada perangkat lunak, tanpa harus selalu menunggu instruksi guru.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-heart-pulse"></i> 7. Kesehatan</td><td>Menerapkan Prosedur Operasional Standar (POS) terkait K3LH, seperti menjaga postur duduk yang ergonomis di depan monitor, tidak begadang hingga kelelahan saat mengejar target tugas, dan rutin mengistirahatkan mata (aturan 20-20-20) saat menatap layar.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-comments"></i> 8. Komunikasi</td><td>Mampu mempresentasikan hasil karya akhir (purwarupa atau cetakan) di depan kelas dengan artikulasi yang jelas dan percaya diri. Peserta didik juga mampu menyampaikan argumentasi desainnya secara profesional serta merespons kritik dan masukan dari teman atau guru dengan santun.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="timeline-title">IV. PENDEKATAN PEMBELAJARAN MENDALAM</h3>
+                        <div class="info-card full-width">
+                            <ul>
+                                <li><strong>Mindful Learning:</strong> Berpikir logis dalam menerjemahkan brief menjadi draf kerja nyata.</li>
+                                <li><strong>Meaningful Learning:</strong> Merancang ide dari kasus nyata lingkungan sekitar, contohnya merancang storyboard untuk proyek video promosi SMK PGRI 2 Kota Jambi.</li>
+                                <li><strong>Joyful Learning:</strong> Kolaborasi menyusun papan cerita/sketsa kasar.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="timeline-title">V. KEGIATAN PEMBELAJARAN</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th width="20%">TAHAPAN</th><th width="65%">AKTIVITAS DEEP LEARNING (Guru & Peserta Didik)</th><th width="15%">WAKTU</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">1. Pendahuluan (Mindful)</td>
+                                        <td>• Pengingat alur kerja: Bagaimana mengubah ide di kertas menjadi visual digital?</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">2. Kegiatan Inti (Meaningful & Joyful)</td>
+                                        <td>• Penerapan Brief: Kelompok mulai membuat aset visual atau menyusun skrip video promosi sekolah.<br>• Kolaborasi Tim: Melakukan cek silang (cross-check) progres desain terhadap panduan dari pemberi tugas.</td>
+                                        <td>195 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">3. Penutup (Refleksi)</td>
+                                        <td>• Mengevaluasi penerapan awal hasil ide proyek nyata tersebut.</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="timeline-title">VI. ASESMEN PEMBELAJARAN</h3>
+                        <div class="info-card full-width">
+                            <p><strong>Formatif:</strong> Observasi kolaborasi kerja dalam merancang draft.</p>
+                            <p><strong>Sumatif:</strong> Dokumen pra-produksi proyek (Storyboard/Sketsa Komprehensif).</p>
+                            <div class="signature-box">
+                                <div class="sig-left">
+                                    <p>Mengetahui,<br>Kepala SMK PGRI 2 Kota Jambi</p><br><br><br><p><strong>Yakub Ishak, S.E.</strong></p>
+                                </div>
+                                <div class="sig-right">
+                                    <p>Jambi, Juli 2026<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>Agus Susanto, S.Kom.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MODUL 7 ================= -->
+            <div id="modul-7" class="modul-content">
+                <div class="modul-title-box" style="border-left: 8px solid #eab308;">
+                    <p style="color: #eab308; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px;">BATASAN BACAAN UNTUK:</p>
+                    <h2>MODUL AJAR 7: TAHAPAN & METODE PERANCANGAN SISTEMATIS</h2>
+                    <p>Desain Komunikasi Visual — Kelas 12 SMK (Fase F)</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="timeline-title">I. INFORMASI UMUM</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Identitas Modul</h4>
+                                <p><strong>Nama Penyusun:</strong> Agus Susanto, S.Kom.</p>
+                                <p><strong>Satuan Pendidikan:</strong> SMK PGRI 2 Kota Jambi</p>
+                                <p><strong>Tahun / Fase:</strong> 2026 / Fase F</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Target Pembelajaran</h4>
+                                <p><strong>Elemen:</strong> Karya Desain</p>
+                                <p><strong>Alokasi Waktu:</strong> 5 Jam Pelajaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="timeline-title">II. CAPAIAN & TUJUAN PEMBELAJARAN</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Capaian Pembelajaran (CP)</h4>
+                                <p>Merancang visual secara sistematis mulai dari pemahaman masalah, diskusi pencarian ide (brainstorming), hingga menjadi karya akhir menggunakan metode Design Thinking.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Tujuan Pembelajaran (TP)</h4>
+                                <p>Siswa memahami tahapan rancangan visual dan metode rancangan secara sistematis (ATP 4.1 & 4.2).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL DIMENSI PROFIL LULUSAN -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="timeline-title">III. DAFTAR 8 DIMENSI PROFIL LULUSAN (DPL)</h3>
+                        <div class="info-card full-width" style="padding: 0; overflow: hidden;">
+                            <table class="dpl-table">
+                                <thead>
+                                    <tr><th width="30%">Dimensi Profil Lulusan</th><th width="70%">Contoh Perilaku (Aktualisasi Praktik)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-hands-praying"></i> 1. Keimanan dan Ketakwaan</td><td>Mengawali dan mengakhiri kegiatan praktik di laboratorium komputer dengan berdoa. Selain itu, berperilaku jujur dengan tidak melakukan plagiasi atau menjiplak karya visual/desain milik orang lain, serta menghargai hak cipta intelektual.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-flag"></i> 2. Kewargaan</td><td>Merancang karya tugas (seperti poster atau video promosi) yang mengangkat nilai-nilai budaya lokal dan semangat kebangsaan. Peserta didik juga menunjukkan tanggung jawab sosial dengan menjaga kebersihan peralatan dan ruang kerja bersama setelah selesai praktik.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Penalaran Kritis</td><td>Tidak langsung mengeksekusi desain saat diberi tugas, melainkan membedah dan menganalisis design brief terlebih dahulu. Peserta didik mampu mengidentifikasi masalah utama dan merumuskan alasan logis mengapa tata letak (layout) atau warna tertentu paling efektif untuk audiens.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-lightbulb"></i> 4. Kreativitas</td><td>Menemukan cara inovatif dalam memecahkan kebuntuan ide, misalnya menciptakan varian komponen antarmuka (UI) yang lebih interaktif, atau bereksperimen dengan sudut pandang kamera (angle) yang tidak biasa saat membuat papan cerita (storyboard).</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-users"></i> 5. Kolaborasi</td><td>Bekerja sama secara aktif dalam proyek tim. Misalnya, saat memproduksi aset visual, peserta didik mampu membagi peran dengan adil (ada yang fokus pada penyusunan naskah, desain grafis, hingga penyuntingan akhir) dan saling membantu teman yang mengalami kesulitan teknis.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-person-hiking"></i> 6. Kemandirian</td><td>Mampu menyusun jadwal kerja (timeline) secara mandiri agar proyek selesai tepat sebelum tenggat waktu (deadline). Peserta didik juga proaktif mencari solusi atau tutorial secara mandiri ketika menemui kendala teknis pada perangkat lunak, tanpa harus selalu menunggu instruksi guru.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-heart-pulse"></i> 7. Kesehatan</td><td>Menerapkan Prosedur Operasional Standar (POS) terkait K3LH, seperti menjaga postur duduk yang ergonomis di depan monitor, tidak begadang hingga kelelahan saat mengejar target tugas, dan rutin mengistirahatkan mata (aturan 20-20-20) saat menatap layar.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-comments"></i> 8. Komunikasi</td><td>Mampu mempresentasikan hasil karya akhir (purwarupa atau cetakan) di depan kelas dengan artikulasi yang jelas dan percaya diri. Peserta didik juga mampu menyampaikan argumentasi desainnya secara profesional serta merespons kritik dan masukan dari teman atau guru dengan santun.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="timeline-title">IV. PENDEKATAN PEMBELAJARAN MENDALAM</h3>
+                        <div class="info-card full-width">
+                            <ul>
+                                <li><strong>Mindful Learning:</strong> Menanamkan rasa empati kepada pengguna (user) melalui tahap awal Design Thinking.</li>
+                                <li><strong>Meaningful Learning:</strong> Merumuskan solusi visual atas sebuah masalah sosial atau bisnis (misalnya mendesain ulang brosur sekolah).</li>
+                                <li><strong>Joyful Learning:</strong> Sesi curah gagasan (brainstorming) liar tanpa batasan menggunakan kertas tempel (sticky notes).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="timeline-title">V. KEGIATAN PEMBELAJARAN</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th width="20%">TAHAPAN</th><th width="65%">AKTIVITAS DEEP LEARNING (Guru & Peserta Didik)</th><th width="15%">WAKTU</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">1. Pendahuluan (Mindful)</td>
+                                        <td>• Pemahaman konsep metode pemecahan masalah visual.</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">2. Kegiatan Inti (Meaningful & Joyful)</td>
+                                        <td>• Praktik Sistematis: Mempraktikkan fase Empati, Definisi masalah, dan diskusi pencarian ide (brainstorming).<br>• Pengembangan Alternatif: Siswa membuat tiga sketsa desain (alternatif) sebelum memilih eksekusi terbaik.</td>
+                                        <td>195 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">3. Penutup (Refleksi)</td>
+                                        <td>• Menyeleksi dan menyepakati satu ide desain final yang akan dieksekusi.</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="timeline-title">VI. ASESMEN PEMBELAJARAN</h3>
+                        <div class="info-card full-width">
+                            <p><strong>Formatif:</strong> Partisipasi dan kualitas gagasan dalam sesi brainstorming.</p>
+                            <p><strong>Sumatif:</strong> Penyajian 3 alternatif karya desain pemecahan masalah.</p>
+                            <div class="signature-box">
+                                <div class="sig-left">
+                                    <p>Mengetahui,<br>Kepala SMK PGRI 2 Kota Jambi</p><br><br><br><p><strong>Yakub Ishak, S.E.</strong></p>
+                                </div>
+                                <div class="sig-right">
+                                    <p>Jambi, Juli 2026<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>Agus Susanto, S.Kom.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MODUL 8 ================= -->
+            <div id="modul-8" class="modul-content">
+                <div class="modul-title-box" style="border-left: 8px solid #eab308;">
+                    <p style="color: #eab308; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px;">BATASAN BACAAN UNTUK:</p>
+                    <h2>MODUL AJAR 8: PENGELOLAAN PROSES PRODUKSI DESAIN</h2>
+                    <p>Desain Komunikasi Visual — Kelas 12 SMK (Fase F)</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="timeline-title">I. INFORMASI UMUM</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Identitas Modul</h4>
+                                <p><strong>Nama Penyusun:</strong> Agus Susanto, S.Kom.</p>
+                                <p><strong>Satuan Pendidikan:</strong> SMK PGRI 2 Kota Jambi</p>
+                                <p><strong>Tahun / Fase:</strong> 2026 / Fase F</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Target Pembelajaran</h4>
+                                <p><strong>Elemen:</strong> Proses Produksi Desain</p>
+                                <p><strong>Alokasi Waktu:</strong> 5 Jam Pelajaran</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="timeline-title">II. CAPAIAN & TUJUAN PEMBELAJARAN</h3>
+                        <div class="grid-cards">
+                            <div class="info-card">
+                                <h4>Capaian Pembelajaran (CP)</h4>
+                                <p>Menerapkan dan mengelola proses produksi desain sesuai konsentrasi keahlian (Print, Video, UI/UX, dsb).</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>Tujuan Pembelajaran (TP)</h4>
+                                <p>Siswa memahami pengelolaan proses produksi desain dimulai dari tahap pra produksi, produksi, dan pasca produksi (ATP 5.2).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL DIMENSI PROFIL LULUSAN -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="timeline-title">III. DAFTAR 8 DIMENSI PROFIL LULUSAN (DPL)</h3>
+                        <div class="info-card full-width" style="padding: 0; overflow: hidden;">
+                            <table class="dpl-table">
+                                <thead>
+                                    <tr><th width="30%">Dimensi Profil Lulusan</th><th width="70%">Contoh Perilaku (Aktualisasi Praktik)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-hands-praying"></i> 1. Keimanan dan Ketakwaan</td><td>Mengawali dan mengakhiri kegiatan praktik di laboratorium komputer dengan berdoa. Selain itu, berperilaku jujur dengan tidak melakukan plagiasi atau menjiplak karya visual/desain milik orang lain, serta menghargai hak cipta intelektual.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-flag"></i> 2. Kewargaan</td><td>Merancang karya tugas (seperti poster atau video promosi) yang mengangkat nilai-nilai budaya lokal dan semangat kebangsaan. Peserta didik juga menunjukkan tanggung jawab sosial dengan menjaga kebersihan peralatan dan ruang kerja bersama setelah selesai praktik.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Penalaran Kritis</td><td>Tidak langsung mengeksekusi desain saat diberi tugas, melainkan membedah dan menganalisis design brief terlebih dahulu. Peserta didik mampu mengidentifikasi masalah utama dan merumuskan alasan logis mengapa tata letak (layout) atau warna tertentu paling efektif untuk audiens.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-lightbulb"></i> 4. Kreativitas</td><td>Menemukan cara inovatif dalam memecahkan kebuntuan ide, misalnya menciptakan varian komponen antarmuka (UI) yang lebih interaktif, atau bereksperimen dengan sudut pandang kamera (angle) yang tidak biasa saat membuat papan cerita (storyboard).</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-users"></i> 5. Kolaborasi</td><td>Bekerja sama secara aktif dalam proyek tim. Misalnya, saat memproduksi aset visual, peserta didik mampu membagi peran dengan adil (ada yang fokus pada penyusunan naskah, desain grafis, hingga penyuntingan akhir) dan saling membantu teman yang mengalami kesulitan teknis.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-person-hiking"></i> 6. Kemandirian</td><td>Mampu menyusun jadwal kerja (timeline) secara mandiri agar proyek selesai tepat sebelum tenggat waktu (deadline). Peserta didik juga proaktif mencari solusi atau tutorial secara mandiri ketika menemui kendala teknis pada perangkat lunak, tanpa harus selalu menunggu instruksi guru.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-heart-pulse"></i> 7. Kesehatan</td><td>Menerapkan Prosedur Operasional Standar (POS) terkait K3LH, seperti menjaga postur duduk yang ergonomis di depan monitor, tidak begadang hingga kelelahan saat mengejar target tugas, dan rutin mengistirahatkan mata (aturan 20-20-20) saat menatap layar.</td></tr>
+                                    <tr><td class="dpl-title"><i class="fa-solid fa-comments"></i> 8. Komunikasi</td><td>Mampu mempresentasikan hasil karya akhir (purwarupa atau cetakan) di depan kelas dengan artikulasi yang jelas dan percaya diri. Peserta didik juga mampu menyampaikan argumentasi desainnya secara profesional serta merespons kritik dan masukan dari teman atau guru dengan santun.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="timeline-title">IV. PENDEKATAN PEMBELAJARAN MENDALAM</h3>
+                        <div class="info-card full-width">
+                            <ul>
+                                <li><strong>Mindful Learning:</strong> Kesadaran akan kendali mutu (quality control) dari sebuah karya.</li>
+                                <li><strong>Meaningful Learning:</strong> Menyusun jadwal, target waktu (timeline), dan mendistribusikan berkas proyek secara final.</li>
+                                <li><strong>Joyful Learning:</strong> Pameran kelas mini (Showcase) untuk menampilkan hasil karya produksi (Final Artwork).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="timeline-title">V. KEGIATAN PEMBELAJARAN</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th width="20%">TAHAPAN</th><th width="65%">AKTIVITAS DEEP LEARNING (Guru & Peserta Didik)</th><th width="15%">WAKTU</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">1. Pendahuluan (Mindful)</td>
+                                        <td>• Penjelasan mengenai penyelesaian teknis dan kendali mutu (Pasca-produksi).</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">2. Kegiatan Inti (Meaningful & Joyful)</td>
+                                        <td>• Pengelolaan Produksi: Siswa menyempurnakan purwarupa UI atau fail cetak (Tahap Produksi).<br>• Eksekusi Akhir: Melakukan proses perenderan (rendering), pengepakan aset (packaging), dan presentasi hasil akhir kepada "klien".</td>
+                                        <td>195 Menit</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">3. Penutup (Refleksi)</td>
+                                        <td>• Evaluasi keseluruhan proses proyek: Dari sketsa awal hingga karya akhir, apakah sesuai dengan brief yang diberikan?</td>
+                                        <td>15 Menit</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="timeline-title">VI. ASESMEN PEMBELAJARAN</h3>
+                        <div class="info-card full-width">
+                            <p><strong>Formatif:</strong> Observasi manajemen waktu timeline produksi.</p>
+                            <p><strong>Sumatif:</strong> Evaluasi karya akhir (Final Artwork) dan presentasi pameran.</p>
+                            <div class="signature-box">
+                                <div class="sig-left">
+                                    <p>Mengetahui,<br>Kepala SMK PGRI 2 Kota Jambi</p><br><br><br><p><strong>Yakub Ishak, S.E.</strong></p>
+                                </div>
+                                <div class="sig-right">
+                                    <p>Jambi, Juli 2026<br>Guru Mata Pelajaran,</p><br><br><br><p><strong>Agus Susanto, S.Kom.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT UNTUK KLIK TAB MODUL -->
+    <script>
+        function openModul(modulNum, btnElement) {
+            var contents = document.querySelectorAll('.modul-content');
+            contents.forEach(function(content) {
+                content.classList.remove('active');
+            });
+
+            var btns = document.querySelectorAll('.tab-btn:not(.btn-home):not(.btn-print)');
+            btns.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById('modul-' + modulNum).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>

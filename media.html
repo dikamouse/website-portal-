@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran DKV - SMK PGRI 2 Kota Jambi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container-full">
+        
+        <!-- Header Utama -->
+        <div class="cal-header text-center">
+            <div class="hero-icon">
+                <img src="img/logosmk.png" alt="Logo">
+            </div>
+            <h1>Portal Pembelajaran Desain Komunikasi Visual</h1>
+            <h2 class="text-blue">SMK PGRI 2 Kota Jambi</h2>
+            <p class="author">Pengembang: Agus Susanto, S.Kom.</p>
+        </div>
+
+        <!-- Tab Navigasi Media -->
+        <div class="modul-tab-container">
+            <a href="index.html" class="tab-btn btn-home"><i class="fa-solid fa-house"></i> Home</a>
+            <button class="tab-btn active" id="btn-media-1" onclick="changeMedia(1, this)"><i class="fa-solid fa-photo-film"></i> Media 1</button>
+            <button class="tab-btn" id="btn-media-2" onclick="changeMedia(2, this)"><i class="fa-solid fa-photo-film"></i> Media 2</button>
+            <button class="tab-btn" id="btn-media-3" onclick="changeMedia(3, this)"><i class="fa-solid fa-photo-film"></i> Media 3</button>
+            <button class="tab-btn" id="btn-media-4" onclick="changeMedia(4, this)"><i class="fa-solid fa-photo-film"></i> Media 4</button>
+            <button class="tab-btn" id="btn-media-5" onclick="changeMedia(5, this)"><i class="fa-solid fa-photo-film"></i> Media 5</button>
+            <button class="tab-btn" id="btn-media-6" onclick="changeMedia(6, this)"><i class="fa-solid fa-photo-film"></i> Media 6</button>
+            <button class="tab-btn" id="btn-media-7" onclick="changeMedia(7, this)"><i class="fa-solid fa-photo-film"></i> Media 7</button>
+            <button class="tab-btn" id="btn-media-8" onclick="changeMedia(8, this)"><i class="fa-solid fa-photo-film"></i> Media 8</button>
+        </div>
+
+        <!-- AREA KONTEN MEDIA DINAMIS -->
+        <div class="media-wrapper">
+            
+            <!-- Judul Media yang Berubah Otomatis -->
+            <div class="media-header">
+                <h2 id="media-title">MEDIA PEMBELAJARAN 1: PRINSIP DASAR MERANCANG VISUAL</h2>
+                <p>Infografis & Video Edukasi — Kelas XI SMK (Fase F)</p>
+            </div>
+
+            <div class="media-content">
+                <!-- 1. Infografis Visual -->
+                <div class="media-section">
+                    <div class="section-badge"></div>
+                    <h3>1. INFOGRAFIS VISUAL (GAMBAR MATERI)</h3>
+                </div>
+                
+                <div class="image-container">
+                    <!-- Tampilan Awal Gambar Media 1 -->
+                    <img id="media-img" src="img/prinsip.jpeg" alt="Infografis DKV">
+                </div>
+
+                <!-- 2. Video Pembelajaran -->
+                <div class="media-section" style="margin-top: 40px;">
+                    <div class="section-badge"></div>
+                    <h3>2. VIDEO PEMBELAJARAN YOUTUBE</h3>
+                </div>
+
+                <div class="video-container">
+                    <!-- PERBAIKAN: Format link WAJIB menggunakan /embed/ -->
+                    <iframe id="media-video" 
+                        src="https://www.youtube.com/embed/AikP8iyjBd0" 
+                        title="Video Pembelajaran DKV" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+            </div>
+
+        </div> <!-- End Media Wrapper -->
+
+        <!-- Tombol Kembali -->
+        <div class="action-center" style="margin-top: 20px;">
+            <a href="index.html" class="btn-back-pill"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT UNTUK MENGUBAH DATA MEDIA -->
+    <script>
+        // =========================================================================
+        // PANDUAN PENGISIAN:
+        // 1. Pada 'imgSrc', masukkan nama file foto Anda (contoh: "img/foto2.jpg").
+        // 2. Pada 'videoId', masukkan KODE ACAK YouTube saja, BUKAN link lengkap.
+        //    (Contoh: Jika linknya https://youtu.be/AikP8iyjBd0, kodenya adalah "AikP8iyjBd0")
+        // =========================================================================
+
+        const mediaDatabase = {
+            1: {
+                title: "PRINSIP DASAR MERANCANG VISUAL",
+                imgSrc: "img/prinsip.jpeg",       // <--- Ganti gambar Media 1 di sini
+                videoId: "AikP8iyjBd0"            // <--- Ganti ID Video Media 1 di sini
+            },
+            2: {
+                title: "KOMUNIKATOR, KOMUNIKAN & MEDIA KOMUNIKASI",
+                imgSrc: "img/proses.jpeg",    // <--- Ganti gambar Media 2 di sini
+                videoId: "EyCMDijA1dU"            // <--- Ganti ID Video Media 2 di sini
+            },
+            3: {
+                title: "PERSIAPAN KERJA & POS INDUSTRI",
+                imgSrc: "img/3.jpeg",    // <--- Ganti gambar Media 3 di sini
+                videoId: "SyFp2iS_8kc"            // <--- Ganti ID Video Media 3 di sini
+            },
+            4: {
+                title: "OPERASIONAL PERANGKAT LUNAK DKV",
+                imgSrc: "img/4.jpg",    // <--- Ganti gambar Media 4 di sini
+                videoId: "13u6DwGZ_WU"            // <--- Ganti ID Video Media 4 di sini
+            },
+            5: {
+                title: "MEMAHAMI & MENGEKSEKUSI DESIGN BRIEF",
+                imgSrc: "img/5.jpg",    // <--- Ganti gambar Media 5 di sini
+                videoId: "T4VAHatjjrI"            // <--- Ganti ID Video Media 5 di sini
+            },
+            6: {
+                title: "PENERAPAN RANCANGAN VISUAL DALAM PROYEK",
+                imgSrc: "img/6.jpg",    // <--- Ganti gambar Media 6 di sini
+                videoId: "WW8TvWZb9y8"            // <--- Ganti ID Video Media 6 di sini
+            },
+            7: {
+                title: "TAHAPAN & METODE PERANCANGAN (DESIGN THINKING)",
+                imgSrc: "img/7.jpg",    // <--- Ganti gambar Media 7 di sini
+                videoId: "/sxuK27U37MY"            // <--- Ganti ID Video Media 7 di sini
+            },
+            8: {
+                title: "PENGELOLAAN PROSES PRODUKSI DESAIN",
+                imgSrc: "img/8.jpg",    // <--- Ganti gambar Media 8 di sini
+                videoId: "nGZbFLALq4A"            // <--- Ganti ID Video Media 8 di sini
+            }
+        };
+
+        function changeMedia(id, btnElement) {
+            const data = mediaDatabase[id];
+
+            // Mengubah Judul
+            document.getElementById('media-title').innerText = "MEDIA PEMBELAJARAN " + id + ": " + data.title;
+            
+            // Mengubah Gambar
+            document.getElementById('media-img').src = data.imgSrc;
+            
+            // Mengubah Video (Secara otomatis menambahkan format /embed/ yang benar)
+            document.getElementById('media-video').src = "https://www.youtube.com/embed/" + data.videoId;
+
+            // Mengubah warna tombol yang sedang aktif
+            var btns = document.querySelectorAll('.tab-btn:not(.btn-home)');
+            btns.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
